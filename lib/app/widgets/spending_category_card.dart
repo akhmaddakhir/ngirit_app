@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../models/spending_category.dart';
 import '../theme/theme.dart';
@@ -42,7 +41,7 @@ class SpendingCategoryCard extends StatelessWidget {
                 color: category.softColor,
               ),
               child: Center(
-                child: PhosphorIcon(
+                child: Icon(
                   category.icon,
                   size: 20,
                   color: category.color,

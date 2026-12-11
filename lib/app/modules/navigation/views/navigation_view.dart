@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 
 import '../../../widgets/bottom_nav_bar.dart';
 import '../../home/views/home_view.dart';
@@ -12,23 +12,23 @@ class NavigationView extends GetView<NavigationController> {
   static const _navItems = [
     BottomNavItem(
       label: 'Home',
-      icon: PhosphorIconsBold.house,
-      activeIcon: PhosphorIconsFill.house,
+      icon: IconsaxPlusLinear.home_2,
+      activeIcon: IconsaxPlusBold.home_2,
     ),
     BottomNavItem(
       label: 'Jatah',
-      icon: PhosphorIconsBold.wallet,
-      activeIcon: PhosphorIconsFill.wallet,
+      icon: IconsaxPlusLinear.wallet_2,
+      activeIcon: IconsaxPlusBold.wallet_2,
     ),
     BottomNavItem(
       label: 'Nego',
-      icon: PhosphorIconsBold.scales,
-      activeIcon: PhosphorIconsFill.scales,
+      icon: IconsaxPlusLinear.key,
+      activeIcon: IconsaxPlusBold.key,
     ),
     BottomNavItem(
       label: 'Profil',
-      icon: PhosphorIconsBold.user,
-      activeIcon: PhosphorIconsFill.user,
+      icon: IconsaxPlusLinear.user,
+      activeIcon: IconsaxPlusBold.user,
     ),
   ];
 

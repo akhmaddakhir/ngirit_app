@@ -1,5 +1,5 @@
 import 'package:get/get.dart';
-import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 
 import '../../../models/spending_category.dart';
 import '../../../theme/theme.dart';
@@ -14,28 +14,28 @@ class HomeController extends GetxController {
   final spendingCategories = <SpendingCategory>[
     const SpendingCategory(
       name: 'Makanan',
-      icon: PhosphorIconsBold.forkKnife,
+      icon: IconsaxPlusBold.reserve,
       percentage: 42,
       color: AppColors.categoryFood,
       softColor: AppColors.categoryFoodSoft,
     ),
     const SpendingCategory(
       name: 'Transport',
-      icon: PhosphorIconsBold.car,
+      icon: IconsaxPlusBold.car,
       percentage: 24,
       color: AppColors.categoryTransport,
       softColor: AppColors.categoryTransportSoft,
     ),
     const SpendingCategory(
       name: 'Belanja',
-      icon: PhosphorIconsBold.shoppingBag,
+      icon: IconsaxPlusBold.bag_2,
       percentage: 20,
       color: AppColors.categoryShopping,
       softColor: AppColors.categoryShoppingSoft,
     ),
     const SpendingCategory(
       name: 'Tagihan',
-      icon: PhosphorIconsBold.receipt,
+      icon: IconsaxPlusBold.receipt_2,
       percentage: 14,
       color: AppColors.categoryBills,
       softColor: AppColors.categoryBillsSoft,

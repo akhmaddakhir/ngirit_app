@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../theme/theme.dart';
 
@@ -93,7 +92,7 @@ class BottomNavBar extends StatelessWidget {
                                 mainAxisSize: MainAxisSize.min,
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
-                                  PhosphorIcon(
+                                  Icon(
                                     isSelected ? item.activeIcon : item.icon,
                                     size: 20,
                                     color: isSelected

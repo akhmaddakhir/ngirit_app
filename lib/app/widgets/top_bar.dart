@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 
 import '../theme/theme.dart';
 
@@ -37,8 +37,8 @@ class TopBar extends StatelessWidget {
                     ),
                   ),
                   child: const Center(
-                    child: PhosphorIcon(
-                      PhosphorIconsBold.user,
+                    child: Icon(
+                      IconsaxPlusBold.user,
                       size: 22,
                       color: AppColors.primary,
                     ),
@@ -82,8 +82,8 @@ class TopBar extends StatelessWidget {
               border: Border.all(color: AppColors.border),
             ),
             child: const Center(
-              child: PhosphorIcon(
-                PhosphorIconsBold.bell,
+              child: Icon(
+                IconsaxPlusLinear.notification,
                 size: 22,
                 color: AppColors.textPrimary,
               ),

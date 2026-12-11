@@ -4,7 +4,7 @@ import 'package:ngirit/app/widgets/quota_card.dart';
 import 'package:ngirit/app/widgets/spending_category_card.dart';
 import 'package:ngirit/app/widgets/top_bar.dart';
 import 'package:ngirit/main.dart';
-import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 
 void main() {
   testWidgets('Home screen renders core widgets and animates bottom nav tabs', (
@@ -19,15 +19,15 @@ void main() {
     expect(find.byType(BottomNavBar), findsOneWidget);
     expect(find.text('Home'), findsOneWidget);
 
-    await tester.tap(find.byIcon(PhosphorIconsBold.wallet));
+    await tester.tap(find.byIcon(IconsaxPlusLinear.wallet_2));
     await tester.pumpAndSettle();
     expect(find.text('Jatah'), findsOneWidget);
 
-    await tester.tap(find.byIcon(PhosphorIconsBold.scales));
+    await tester.tap(find.byIcon(IconsaxPlusLinear.key));
     await tester.pumpAndSettle();
     expect(find.text('Nego'), findsOneWidget);
 
-    await tester.tap(find.byIcon(PhosphorIconsBold.user).last);
+    await tester.tap(find.byIcon(IconsaxPlusLinear.user));
     await tester.pumpAndSettle();
     expect(find.text('Profil'), findsOneWidget);
   });
