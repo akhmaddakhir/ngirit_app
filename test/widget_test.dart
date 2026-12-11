@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ngirit/app/widgets/bottom_nav_bar.dart';
 import 'package:ngirit/app/widgets/quota_card.dart';
@@ -21,14 +22,14 @@ void main() {
 
     await tester.tap(find.byIcon(IconsaxPlusLinear.wallet_2));
     await tester.pumpAndSettle();
-    expect(find.text('Jatah'), findsOneWidget);
+    expect(tester.widget<IndexedStack>(find.byType(IndexedStack)).index, 1);
 
     await tester.tap(find.byIcon(IconsaxPlusLinear.key));
     await tester.pumpAndSettle();
-    expect(find.text('Nego'), findsOneWidget);
+    expect(tester.widget<IndexedStack>(find.byType(IndexedStack)).index, 2);
 
     await tester.tap(find.byIcon(IconsaxPlusLinear.user));
     await tester.pumpAndSettle();
-    expect(find.text('Profil'), findsOneWidget);
+    expect(tester.widget<IndexedStack>(find.byType(IndexedStack)).index, 3);
   });
 }

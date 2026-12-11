@@ -4,6 +4,12 @@ import '../modules/home/bindings/home_binding.dart';
 import '../modules/home/views/home_view.dart';
 import '../modules/navigation/bindings/navigation_binding.dart';
 import '../modules/navigation/views/navigation_view.dart';
+import '../modules/negotiate/bindings/negotiate_binding.dart';
+import '../modules/negotiate/views/negotiate_view.dart';
+import '../modules/profile/bindings/profile_binding.dart';
+import '../modules/profile/views/profile_view.dart';
+import '../modules/quota/bindings/quota_binding.dart';
+import '../modules/quota/views/quota_view.dart';
 
 part 'app_routes.dart';
 
@@ -22,6 +28,21 @@ class AppPages {
       name: _Paths.home,
       page: () => const HomeView(),
       binding: HomeBinding(),
+    ),
+    GetPage(
+      name: _Paths.quota,
+      page: () => const QuotaView(),
+      binding: QuotaBinding(),
+    ),
+    GetPage(
+      name: _Paths.negotiate,
+      page: () => const NegotiateView(),
+      binding: NegotiateBinding(),
+    ),
+    GetPage(
+      name: _Paths.profile,
+      page: () => const ProfileView(),
+      binding: ProfileBinding(),
     ),
   ];
 }

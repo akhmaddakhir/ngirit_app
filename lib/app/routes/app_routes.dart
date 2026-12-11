@@ -4,10 +4,16 @@ abstract class Routes {
   Routes._();
   static const navigation = _Paths.navigation;
   static const home = _Paths.home;
+  static const quota = _Paths.quota;
+  static const negotiate = _Paths.negotiate;
+  static const profile = _Paths.profile;
 }
 
 abstract class _Paths {
   _Paths._();
   static const navigation = '/';
   static const home = '/home';
+  static const quota = '/quota';
+  static const negotiate = '/negotiate';
+  static const profile = '/profile';
 }
