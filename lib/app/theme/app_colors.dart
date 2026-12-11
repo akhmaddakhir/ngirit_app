@@ -25,5 +25,14 @@ abstract final class AppColors {
   static const Color dangerSoft = Color(0xFFFEE2E2);
   static const Color dangerText = Color(0xFF991B1B);
 
+  static const Color categoryFood = Color(0xFFD97706);
+  static const Color categoryFoodSoft = Color(0xFFFEF3C7);
+  static const Color categoryTransport = Color(0xFF2563EB);
+  static const Color categoryTransportSoft = Color(0xFFEFF6FF);
+  static const Color categoryShopping = Color(0xFF7C3AED);
+  static const Color categoryShoppingSoft = Color(0xFFF3E8FF);
+  static const Color categoryBills = Color(0xFF0D9488);
+  static const Color categoryBillsSoft = Color(0xFFCCFBF1);
+
   static const Color shadow = Color(0x0D000000);
 }

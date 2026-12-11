@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 
 import '../../../theme/theme.dart';
 import '../../../widgets/quota_card.dart';
+import '../../../widgets/spending_category_card.dart';
 import '../../../widgets/top_bar.dart';
 import '../controllers/home_controller.dart';
 
@@ -13,7 +14,7 @@ class HomeView extends GetView<HomeController> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        child: Padding(
+        child: SingleChildScrollView(
           padding: AppSpacing.screenPadding,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -31,6 +32,25 @@ class HomeView extends GetView<HomeController> {
                   usedAmount: controller.usedAmount.value,
                   periodUntil: controller.periodUntil.value,
                   progress: controller.usageProgress.value,
+                ),
+              ),
+              const SizedBox(height: AppSpacing.xl),
+              const Text(
+                'Ringkasan Pengeluaran',
+                style: AppTypography.titleMedium,
+              ),
+              const SizedBox(height: AppSpacing.sm),
+              Obx(
+                () => Column(
+                  children: [
+                    for (var i = 0; i < controller.spendingCategories.length; i++) ...[
+                      SpendingCategoryCard(
+                        category: controller.spendingCategories[i],
+                      ),
+                      if (i < controller.spendingCategories.length - 1)
+                        const SizedBox(height: AppSpacing.sm),
+                    ],
+                  ],
                 ),
               ),
             ],
