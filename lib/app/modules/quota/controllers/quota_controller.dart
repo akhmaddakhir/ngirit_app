@@ -1,3 +1,100 @@
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-class QuotaController extends GetxController {}
+enum QuotaPeriodType { daily, weekly, monthly, custom }
+
+class QuotaController extends GetxController {
+  final amountController = TextEditingController(text: '500.000');
+  final selectedPeriod = QuotaPeriodType.weekly.obs;
+  final currentAmount = 500000.obs;
+
+  List<int> get quickPresets {
+    return switch (selectedPeriod.value) {
+      QuotaPeriodType.daily => const [30000, 50000, 100000, 150000],
+      QuotaPeriodType.weekly => const [200000, 350000, 500000, 1000000],
+      QuotaPeriodType.monthly => const [1000000, 2000000, 3000000, 5000000],
+      QuotaPeriodType.custom => const [250000, 500000, 1000000, 2000000],
+    };
+  }
+
+  String get dailyEstimateLabel {
+    final amount = currentAmount.value;
+    if (amount <= 0) {
+      return 'Ketuk angka di atas untuk atur batas';
+    }
+    return switch (selectedPeriod.value) {
+      QuotaPeriodType.daily => 'Berlaku untuk hari ini sampai 23:59',
+      QuotaPeriodType.weekly =>
+        'Setara Rp ${formatThousands((amount / 7).round())} / hari',
+      QuotaPeriodType.monthly =>
+        'Setara Rp ${formatThousands((amount / 30).round())} / hari',
+      QuotaPeriodType.custom => 'Sesuaikan dengan rentang tanggal pilihan',
+    };
+  }
+
+  String get periodEndLabel {
+    return switch (selectedPeriod.value) {
+      QuotaPeriodType.daily => 'Hari ini, 23:59',
+      QuotaPeriodType.weekly => '7 hari ke depan',
+      QuotaPeriodType.monthly => '30 hari ke depan',
+      QuotaPeriodType.custom => 'Tanggal pilihan',
+    };
+  }
+
+  void selectPeriod(QuotaPeriodType type) {
+    selectedPeriod.value = type;
+  }
+
+  void setAmount(int amount) {
+    final clamped = amount.clamp(0, 999999999);
+    currentAmount.value = clamped;
+    final formatted = formatThousands(clamped);
+    amountController.value = TextEditingValue(
+      text: formatted,
+      selection: TextSelection.collapsed(offset: formatted.length),
+    );
+  }
+
+  void onAmountTextChanged(String raw) {
+    final digits = raw.replaceAll(RegExp(r'[^0-9]'), '');
+    final parsed = int.tryParse(digits) ?? 0;
+    currentAmount.value = parsed;
+    final formatted = formatThousands(parsed);
+    if (formatted != raw) {
+      amountController.value = TextEditingValue(
+        text: formatted,
+        selection: TextSelection.collapsed(offset: formatted.length),
+      );
+    }
+  }
+
+  String formatThousands(int value) {
+    final raw = value.toString();
+    final buffer = StringBuffer();
+    for (var i = 0; i < raw.length; i++) {
+      final remaining = raw.length - i;
+      buffer.write(raw[i]);
+      if (remaining > 1 && remaining % 3 == 1) {
+        buffer.write('.');
+      }
+    }
+    return buffer.toString();
+  }
+
+  String formatShortPreset(int value) {
+    if (value >= 1000000) {
+      final millions = value / 1000000;
+      final label = millions == millions.roundToDouble()
+          ? millions.toInt().toString()
+          : millions.toStringAsFixed(1);
+      return '${label}jt';
+    }
+    return '${value ~/ 1000}rb';
+  }
+
+  @override
+  void onClose() {
+    amountController.dispose();
+    super.onClose();
+  }
+}

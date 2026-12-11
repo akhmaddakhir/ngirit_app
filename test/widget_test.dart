@@ -22,14 +22,23 @@ void main() {
 
     await tester.tap(find.byIcon(IconsaxPlusLinear.wallet_2));
     await tester.pumpAndSettle();
-    expect(tester.widget<IndexedStack>(find.byType(IndexedStack)).index, 1);
+    expect(
+      tester.widget<IndexedStack>(find.byType(IndexedStack).first).index,
+      1,
+    );
 
     await tester.tap(find.byIcon(IconsaxPlusLinear.key));
     await tester.pumpAndSettle();
-    expect(tester.widget<IndexedStack>(find.byType(IndexedStack)).index, 2);
+    expect(
+      tester.widget<IndexedStack>(find.byType(IndexedStack).first).index,
+      2,
+    );
 
     await tester.tap(find.byIcon(IconsaxPlusLinear.user));
     await tester.pumpAndSettle();
-    expect(tester.widget<IndexedStack>(find.byType(IndexedStack)).index, 3);
+    expect(
+      tester.widget<IndexedStack>(find.byType(IndexedStack).first).index,
+      3,
+    );
   });
 }
