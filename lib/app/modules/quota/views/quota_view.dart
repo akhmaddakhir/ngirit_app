@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../theme/theme.dart';
+import '../../../widgets/date_picker_sheet.dart';
 import '../../../widgets/period_selector.dart';
 import '../../../widgets/quota_limit_card.dart';
 import '../../../widgets/top_bar.dart';
@@ -15,6 +16,22 @@ class QuotaView extends GetView<QuotaController> {
     (type: QuotaPeriodType.weekly, label: 'Mingguan'),
     (type: QuotaPeriodType.monthly, label: 'Bulanan'),
   ];
+
+  Future<void> _pickCustomDate(BuildContext context) async {
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final pickedDate = await DatePickerSheet.show(
+      context,
+      title: 'Tanggal Berakhir',
+      initialDate:
+          controller.customEndDate.value ?? today.add(const Duration(days: 7)),
+      minimumDate: today,
+      maximumDate: today.add(const Duration(days: 365)),
+    );
+    if (pickedDate != null) {
+      controller.setCustomEndDate(pickedDate);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -43,8 +60,7 @@ class QuotaView extends GetView<QuotaController> {
                   isCustomSelected: selected == QuotaPeriodType.custom,
                   onSelect: (index) =>
                       controller.selectPeriod(_mainPeriods[index].type),
-                  onCustomTap: () =>
-                      controller.selectPeriod(QuotaPeriodType.custom),
+                  onCustomTap: () => _pickCustomDate(context),
                 );
               }),
               const SizedBox(height: AppSpacing.md),

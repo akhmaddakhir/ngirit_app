@@ -7,6 +7,22 @@ class QuotaController extends GetxController {
   final amountController = TextEditingController(text: '500.000');
   final selectedPeriod = QuotaPeriodType.weekly.obs;
   final currentAmount = 500000.obs;
+  final customEndDate = Rxn<DateTime>();
+
+  static const _months = [
+    'Jan',
+    'Feb',
+    'Mar',
+    'Apr',
+    'Mei',
+    'Jun',
+    'Jul',
+    'Agu',
+    'Sep',
+    'Okt',
+    'Nov',
+    'Des',
+  ];
 
   List<int> get quickPresets {
     return switch (selectedPeriod.value) {
@@ -28,8 +44,20 @@ class QuotaController extends GetxController {
         'Setara Rp ${formatThousands((amount / 7).round())} / hari',
       QuotaPeriodType.monthly =>
         'Setara Rp ${formatThousands((amount / 30).round())} / hari',
-      QuotaPeriodType.custom => 'Sesuaikan dengan rentang tanggal pilihan',
+      QuotaPeriodType.custom => _customDailyEstimate(amount),
     };
+  }
+
+  String _customDailyEstimate(int amount) {
+    final endDate = customEndDate.value;
+    if (endDate == null) {
+      return 'Pilih tanggal akhir periode';
+    }
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final target = DateTime(endDate.year, endDate.month, endDate.day);
+    final days = (target.difference(today).inDays + 1).clamp(1, 366);
+    return 'Setara Rp ${formatThousands((amount / days).round())} / hari ($days hari)';
   }
 
   String get periodEndLabel {
@@ -37,12 +65,25 @@ class QuotaController extends GetxController {
       QuotaPeriodType.daily => 'Hari ini, 23:59',
       QuotaPeriodType.weekly => '7 hari ke depan',
       QuotaPeriodType.monthly => '30 hari ke depan',
-      QuotaPeriodType.custom => 'Tanggal pilihan',
+      QuotaPeriodType.custom => _formatCustomDate(),
     };
+  }
+
+  String _formatCustomDate() {
+    final endDate = customEndDate.value;
+    if (endDate == null) {
+      return 'Pilih tanggal';
+    }
+    return '${endDate.day} ${_months[endDate.month - 1]} ${endDate.year}';
   }
 
   void selectPeriod(QuotaPeriodType type) {
     selectedPeriod.value = type;
+  }
+
+  void setCustomEndDate(DateTime date) {
+    customEndDate.value = date;
+    selectedPeriod.value = QuotaPeriodType.custom;
   }
 
   void setAmount(int amount) {
