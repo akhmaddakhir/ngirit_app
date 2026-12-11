@@ -27,8 +27,9 @@ class HomeView extends GetView<HomeController> {
             children: [
               Obx(
                 () => TopBar(
-                  greeting: controller.greeting,
-                  userName: controller.userName.value,
+                  title: controller.userName.value,
+                  subtitle: controller.greeting,
+                  showProfile: true,
                 ),
               ),
               const SizedBox(height: AppSpacing.xl),

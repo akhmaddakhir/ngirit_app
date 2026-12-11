@@ -6,14 +6,16 @@ import '../theme/theme.dart';
 class TopBar extends StatelessWidget {
   const TopBar({
     super.key,
-    required this.greeting,
-    required this.userName,
+    required this.title,
+    this.subtitle,
+    this.showProfile = false,
     this.onProfileTap,
     this.onNotificationTap,
   });
 
-  final String greeting;
-  final String userName;
+  final String title;
+  final String? subtitle;
+  final bool showProfile;
   final VoidCallback? onProfileTap;
   final VoidCallback? onNotificationTap;
 
@@ -23,43 +25,52 @@ class TopBar extends StatelessWidget {
       children: [
         Expanded(
           child: GestureDetector(
-            onTap: onProfileTap,
+            onTap: showProfile ? onProfileTap : null,
             child: Row(
               children: [
-                Container(
-                  width: 48,
-                  height: 48,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: AppColors.primarySoft,
-                    border: Border.all(
-                      color: AppColors.primary.withValues(alpha: 0.2),
+                if (showProfile) ...[
+                  Container(
+                    width: 48,
+                    height: 48,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: AppColors.primarySoft,
+                      border: Border.all(
+                        color: AppColors.primary.withValues(alpha: 0.2),
+                      ),
+                    ),
+                    child: const Center(
+                      child: Icon(
+                        IconsaxPlusBold.user,
+                        size: 22,
+                        color: AppColors.primary,
+                      ),
                     ),
                   ),
-                  child: const Center(
-                    child: Icon(
-                      IconsaxPlusBold.user,
-                      size: 22,
-                      color: AppColors.primary,
-                    ),
-                  ),
-                ),
-                const SizedBox(width: AppSpacing.sm),
+                  const SizedBox(width: AppSpacing.sm),
+                ],
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisSize: MainAxisSize.min,
                     children: [
+                      if (showProfile && subtitle != null) ...[
+                        Text(
+                          subtitle!,
+                          style: AppTypography.bodyMedium,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                        const SizedBox(height: 2),
+                      ],
                       Text(
-                        greeting,
-                        style: AppTypography.bodyMedium,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        userName,
-                        style: AppTypography.titleMedium,
+                        title,
+                        style: showProfile
+                            ? AppTypography.titleMedium
+                            : AppTypography.greeting.copyWith(
+                                fontSize: 30,
+                                letterSpacing: -0.6,
+                              ),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       ),
