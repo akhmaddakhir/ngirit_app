@@ -16,9 +16,12 @@ class QuotaCard extends StatelessWidget {
   final String periodUntil;
   final double progress;
 
+  static const int _tickCount = 32;
+
   @override
   Widget build(BuildContext context) {
     final clampedProgress = progress.clamp(0.0, 1.0);
+    final activeTicks = (clampedProgress * _tickCount).round();
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -38,49 +41,80 @@ class QuotaCard extends StatelessWidget {
                 ),
               ),
             ),
-            ClipRRect(
-              borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
-              child: Container(
-                width: double.infinity,
-                color: AppColors.primaryMuted,
-                padding: AppSpacing.cardPadding,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Uang Tersisa',
-                      style: AppTypography.bodyMedium.copyWith(
-                        fontWeight: FontWeight.w400,
-                        color: AppColors.textOnPrimary.withValues(alpha: 0.92),
+            Container(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(AppSpacing.radiusLg + 4),
+                boxShadow: AppSpacing.floatingShadow,
+              ),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(AppSpacing.radiusLg + 4),
+                child: Container(
+                  width: double.infinity,
+                  decoration: const BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.bottomLeft,
+                      end: Alignment.topRight,
+                      colors: [AppColors.primary, AppColors.primaryMuted],
+                    ),
+                  ),
+                  child: CustomPaint(
+                    painter: _CardArcPainter(),
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(
+                        AppSpacing.lg,
+                        AppSpacing.lg,
+                        AppSpacing.lg,
+                        AppSpacing.lg,
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Uang Tersisa',
+                            style: AppTypography.bodyMedium.copyWith(
+                              fontWeight: FontWeight.w400,
+                              color: AppColors.textOnPrimary.withValues(
+                                alpha: 0.85,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: AppSpacing.xs),
+                          Text(
+                            remainingAmount,
+                            style: AppTypography.displayAmount.copyWith(
+                              fontSize: 38,
+                              letterSpacing: -1.1,
+                              color: AppColors.textOnPrimary,
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                          const SizedBox(height: AppSpacing.lg),
+                          SizedBox(
+                            height: 18,
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: List.generate(_tickCount, (index) {
+                                final isActive = index < activeTicks;
+                                return Container(
+                                  width: 2.5,
+                                  height: isActive ? 18 : 12,
+                                  decoration: BoxDecoration(
+                                    color: isActive
+                                        ? AppColors.textOnPrimary
+                                        : AppColors.textOnPrimary.withValues(
+                                            alpha: 0.28,
+                                          ),
+                                    borderRadius: BorderRadius.circular(2),
+                                  ),
+                                );
+                              }),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
-                    const SizedBox(height: AppSpacing.xs),
-                    Text(
-                      remainingAmount,
-                      style: AppTypography.displayAmount.copyWith(
-                        fontWeight: FontWeight.w700,
-                        color: AppColors.textOnPrimary,
-                      ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    const SizedBox(height: AppSpacing.md),
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(
-                        AppSpacing.radiusPill,
-                      ),
-                      child: LinearProgressIndicator(
-                        value: clampedProgress,
-                        minHeight: 8,
-                        backgroundColor: AppColors.textOnPrimary.withValues(
-                          alpha: 0.22,
-                        ),
-                        valueColor: const AlwaysStoppedAnimation<Color>(
-                          AppColors.textOnPrimary,
-                        ),
-                      ),
-                    ),
-                  ],
+                  ),
                 ),
               ),
             ),
@@ -110,20 +144,20 @@ class QuotaCard extends StatelessWidget {
                         Text(
                           usedAmount,
                           style: AppTypography.labelLarge.copyWith(
-                            fontWeight: FontWeight.w500,
+                            fontWeight: FontWeight.w600,
                             color: AppColors.textOnPrimary,
                             fontFeatures: AppTypography.tabularNumbers,
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),
-                        const SizedBox(height: AppSpacing.xxs),
+                        const SizedBox(height: 2),
                         Text(
                           'Uang Terpakai',
                           style: AppTypography.caption.copyWith(
                             fontWeight: FontWeight.w400,
                             color: AppColors.textOnPrimary.withValues(
-                              alpha: 0.65,
+                              alpha: 0.62,
                             ),
                           ),
                         ),
@@ -131,7 +165,7 @@ class QuotaCard extends StatelessWidget {
                     ),
                   ),
                   VerticalDivider(
-                    width: AppSpacing.lg,
+                    width: AppSpacing.xxl,
                     thickness: 0.5,
                     color: AppColors.textOnPrimary.withValues(alpha: 0.2),
                   ),
@@ -143,19 +177,19 @@ class QuotaCard extends StatelessWidget {
                         Text(
                           periodUntil,
                           style: AppTypography.labelLarge.copyWith(
-                            fontWeight: FontWeight.w500,
+                            fontWeight: FontWeight.w600,
                             color: AppColors.textOnPrimary,
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),
-                        const SizedBox(height: AppSpacing.xxs),
+                        const SizedBox(height: 2),
                         Text(
                           'Sampai',
                           style: AppTypography.caption.copyWith(
                             fontWeight: FontWeight.w400,
                             color: AppColors.textOnPrimary.withValues(
-                              alpha: 0.65,
+                              alpha: 0.62,
                             ),
                           ),
                         ),
@@ -170,4 +204,26 @@ class QuotaCard extends StatelessWidget {
       ],
     );
   }
+}
+
+class _CardArcPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final outerPaint = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.2
+      ..color = AppColors.textOnPrimary.withValues(alpha: 0.14);
+
+    final innerPaint = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.0
+      ..color = AppColors.textOnPrimary.withValues(alpha: 0.08);
+
+    final center = Offset(size.width + 12, size.height * 0.25);
+    canvas.drawCircle(center, 118, outerPaint);
+    canvas.drawCircle(center, 82, innerPaint);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
