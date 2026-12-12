@@ -6,14 +6,15 @@ import '../../../theme/theme.dart';
 
 class HomeController extends GetxController {
   final userName = 'Pengguna'.obs;
-  final remainingAmount = 'Rp 0'.obs;
-  final usedAmount = 'Rp 0'.obs;
-  final periodUntil = 'Belum diatur'.obs;
-  final usageProgress = 0.0.obs;
+  final remainingAmount = 'Rp 210.000'.obs;
+  final usedAmount = 'Rp 290.000'.obs;
+  final periodUntil = '14 Des'.obs;
+  final usageProgress = 0.58.obs;
 
   final spendingCategories = <SpendingCategory>[
     const SpendingCategory(
       name: 'Makanan',
+      amountLabel: 'Rp 122rb',
       icon: IconsaxPlusBold.reserve,
       percentage: 42,
       color: AppColors.categoryFood,
@@ -21,6 +22,7 @@ class HomeController extends GetxController {
     ),
     const SpendingCategory(
       name: 'Transport',
+      amountLabel: 'Rp 70rb',
       icon: IconsaxPlusBold.car,
       percentage: 24,
       color: AppColors.categoryTransport,
@@ -28,6 +30,7 @@ class HomeController extends GetxController {
     ),
     const SpendingCategory(
       name: 'Belanja',
+      amountLabel: 'Rp 58rb',
       icon: IconsaxPlusBold.bag_2,
       percentage: 20,
       color: AppColors.categoryShopping,
@@ -35,6 +38,7 @@ class HomeController extends GetxController {
     ),
     const SpendingCategory(
       name: 'Tagihan',
+      amountLabel: 'Rp 40rb',
       icon: IconsaxPlusBold.receipt_2,
       percentage: 14,
       color: AppColors.categoryBills,

@@ -13,7 +13,7 @@ class SpendingCategoryCard extends StatelessWidget {
   final SpendingCategory category;
   final VoidCallback? onTap;
 
-  static const int _tickCount = 26;
+  static const int _tickCount = 22;
 
   @override
   Widget build(BuildContext context) {
@@ -30,6 +30,7 @@ class SpendingCategoryCard extends StatelessWidget {
         decoration: BoxDecoration(
           color: AppColors.surface,
           borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
+          boxShadow: AppSpacing.floatingShadow,
         ),
         child: Row(
           children: [
@@ -37,8 +38,8 @@ class SpendingCategoryCard extends StatelessWidget {
               width: 44,
               height: 44,
               decoration: BoxDecoration(
-                shape: BoxShape.circle,
                 color: category.softColor,
+                borderRadius: BorderRadius.circular(12),
               ),
               child: Center(
                 child: Icon(
@@ -51,14 +52,30 @@ class SpendingCategoryCard extends StatelessWidget {
             const SizedBox(width: AppSpacing.sm),
             SizedBox(
               width: 92,
-              child: Text(
-                category.name,
-                style: AppTypography.bodyLarge.copyWith(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w600,
-                ),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    category.name,
+                    style: AppTypography.bodyLarge.copyWith(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w600,
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    category.amountLabel,
+                    style: AppTypography.caption.copyWith(
+                      fontWeight: FontWeight.w400,
+                      color: AppColors.textSecondary,
+                      fontFeatures: AppTypography.tabularNumbers,
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ],
               ),
             ),
             const SizedBox(width: AppSpacing.xs),
@@ -70,13 +87,13 @@ class SpendingCategoryCard extends StatelessWidget {
                   children: List.generate(_tickCount, (index) {
                     final isActive = index < activeTicks;
                     return Container(
-                      width: 2,
-                      height: 24,
+                      width: 2.2,
+                      height: 22,
                       decoration: BoxDecoration(
                         color: isActive
-                            ? category.color.withValues(alpha: 0.78)
+                            ? category.color.withValues(alpha: 0.82)
                             : AppColors.border.withValues(alpha: 0.55),
-                        borderRadius: BorderRadius.circular(1),
+                        borderRadius: BorderRadius.circular(1.5),
                       ),
                     );
                   }),
@@ -90,7 +107,8 @@ class SpendingCategoryCard extends StatelessWidget {
                 '$clampedPercent%',
                 textAlign: TextAlign.right,
                 style: AppTypography.bodyMedium.copyWith(
-                  fontWeight: FontWeight.w500,
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.textPrimary,
                   fontFeatures: AppTypography.tabularNumbers,
                 ),
               ),
