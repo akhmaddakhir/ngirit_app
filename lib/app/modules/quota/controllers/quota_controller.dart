@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../models/quota_history.dart';
+
 enum QuotaPeriodType { daily, weekly, monthly, custom }
 
 class QuotaController extends GetxController {
@@ -8,6 +10,30 @@ class QuotaController extends GetxController {
   final selectedPeriod = QuotaPeriodType.weekly.obs;
   final currentAmount = 500000.obs;
   final customEndDate = Rxn<DateTime>();
+
+  final periodHistory = <QuotaHistory>[
+    const QuotaHistory(
+      periodLabel: '1 - 7 Des',
+      usageSummary: 'Rp 420rb / Rp 500rb',
+      deltaLabel: '+Rp 80rb',
+      statusLabel: 'Hemat',
+      isWithinLimit: true,
+    ),
+    const QuotaHistory(
+      periodLabel: '24 - 30 Nov',
+      usageSummary: 'Rp 550rb / Rp 500rb',
+      deltaLabel: '-Rp 50rb',
+      statusLabel: 'Nego 1x',
+      isWithinLimit: false,
+    ),
+    const QuotaHistory(
+      periodLabel: '17 - 23 Nov',
+      usageSummary: 'Rp 380rb / Rp 500rb',
+      deltaLabel: '+Rp 120rb',
+      statusLabel: 'Hemat',
+      isWithinLimit: true,
+    ),
+  ].obs;
 
   static const _months = [
     'Jan',

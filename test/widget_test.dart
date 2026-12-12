@@ -26,6 +26,7 @@ void main() {
       tester.widget<IndexedStack>(find.byType(IndexedStack).first).index,
       1,
     );
+    expect(find.text('Catatan Jatah'), findsOneWidget);
 
     await tester.tap(find.byIcon(IconsaxPlusLinear.key));
     await tester.pumpAndSettle();

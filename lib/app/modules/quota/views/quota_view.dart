@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import '../../../theme/theme.dart';
 import '../../../widgets/date_picker_sheet.dart';
 import '../../../widgets/period_selector.dart';
+import '../../../widgets/quota_history_list.dart';
 import '../../../widgets/quota_limit_card.dart';
 import '../../../widgets/top_bar.dart';
 import '../controllers/quota_controller.dart';
@@ -75,6 +76,28 @@ class QuotaView extends GetView<QuotaController> {
                   onSelectPreset: controller.setAmount,
                   periodEndLabel: controller.periodEndLabel,
                 ),
+              ),
+              const SizedBox(height: AppSpacing.xl),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  const Text(
+                    'Catatan Jatah',
+                    style: AppTypography.titleMedium,
+                  ),
+                  Text(
+                    'Lihat semua',
+                    style: AppTypography.labelMedium.copyWith(
+                      fontWeight: FontWeight.w500,
+                      color: AppColors.primary,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: AppSpacing.sm),
+              Obx(
+                () =>
+                    QuotaHistoryList(items: controller.periodHistory.toList()),
               ),
             ],
           ),
