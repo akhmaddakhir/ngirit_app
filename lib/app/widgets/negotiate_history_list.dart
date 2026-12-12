@@ -16,26 +16,35 @@ class NegotiateHistoryList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final borderRadius = BorderRadius.circular(AppSpacing.radiusLg + 4);
+
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
         color: AppColors.surface,
-        borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
+        borderRadius: borderRadius,
+        boxShadow: AppSpacing.floatingShadow,
       ),
-      child: Column(
-        children: [
-          for (var i = 0; i < items.length; i++) ...[
-            _NegotiateHistoryRow(
-              item: items[i],
-              onTap: onItemTap == null ? null : () => onItemTap!(items[i]),
-            ),
-            if (i < items.length - 1)
-              const Padding(
-                padding: EdgeInsets.only(left: 72, right: AppSpacing.md),
-                child: Divider(),
-              ),
-          ],
-        ],
+      child: ClipRRect(
+        borderRadius: borderRadius,
+        child: Material(
+          type: MaterialType.transparency,
+          child: Column(
+            children: [
+              for (var i = 0; i < items.length; i++) ...[
+                _NegotiateHistoryRow(
+                  item: items[i],
+                  onTap: onItemTap == null ? null : () => onItemTap!(items[i]),
+                ),
+                if (i < items.length - 1)
+                  const Padding(
+                    padding: EdgeInsets.only(left: 72, right: AppSpacing.md),
+                    child: Divider(),
+                  ),
+              ],
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -59,9 +68,10 @@ class _NegotiateHistoryRow extends StatelessWidget {
         ? AppColors.primary
         : AppColors.dangerText;
 
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
+    return InkWell(
       onTap: onTap,
+      splashFactory: NoSplash.splashFactory,
+      highlightColor: AppColors.background.withValues(alpha: 0.7),
       child: Padding(
         padding: const EdgeInsets.symmetric(
           horizontal: AppSpacing.md,
@@ -129,14 +139,17 @@ class _NegotiateHistoryRow extends StatelessWidget {
                     color: accentColor,
                   ),
                 ),
-                const SizedBox(height: 2),
-                Text(
-                  item.detailLabel,
-                  style: AppTypography.caption.copyWith(
-                    fontWeight: FontWeight.w400,
-                    color: AppColors.textSecondary,
+                if (item.detailLabel != null) ...[
+                  const SizedBox(height: 2),
+                  Text(
+                    item.detailLabel!,
+                    style: AppTypography.caption.copyWith(
+                      fontWeight: FontWeight.w400,
+                      color: AppColors.textSecondary,
+                      fontFeatures: AppTypography.tabularNumbers,
+                    ),
                   ),
-                ),
+                ],
               ],
             ),
             const SizedBox(width: AppSpacing.xs),

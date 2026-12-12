@@ -5,7 +5,7 @@ class NegotiateHistory {
     required this.reason,
     required this.dateLabel,
     required this.statusLabel,
-    required this.detailLabel,
+    this.detailLabel,
     required this.isApproved,
     this.photo,
   });
@@ -13,7 +13,7 @@ class NegotiateHistory {
   final String reason;
   final String dateLabel;
   final String statusLabel;
-  final String detailLabel;
+  final String? detailLabel;
   final bool isApproved;
   final ImageProvider? photo;
 }

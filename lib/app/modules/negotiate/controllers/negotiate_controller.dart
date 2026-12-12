@@ -11,21 +11,20 @@ class NegotiateController extends GetxController {
       reason: 'Tambal ban di jalan',
       dateLabel: '10 Des · 19:20',
       statusLabel: 'Disetujui',
-      detailLabel: '15 menit',
+      detailLabel: '15 mnt',
       isApproved: true,
     ),
     const NegotiateHistory(
       reason: 'Beli obat demam',
       dateLabel: '28 Nov · 21:05',
       statusLabel: 'Disetujui',
-      detailLabel: '15 menit',
+      detailLabel: '15 mnt',
       isApproved: true,
     ),
     const NegotiateHistory(
       reason: 'Beli kopi nongkrong',
       dateLabel: '25 Nov · 16:40',
       statusLabel: 'Ditolak',
-      detailLabel: 'Bukan darurat',
       isApproved: false,
     ),
   ].obs;
