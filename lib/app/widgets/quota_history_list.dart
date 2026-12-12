@@ -5,38 +5,59 @@ import '../models/quota_history.dart';
 import '../theme/theme.dart';
 
 class QuotaHistoryList extends StatelessWidget {
-  const QuotaHistoryList({super.key, required this.items});
+  const QuotaHistoryList({
+    super.key,
+    required this.items,
+    this.onItemTap,
+  });
 
   final List<QuotaHistory> items;
+  final ValueChanged<QuotaHistory>? onItemTap;
 
   @override
   Widget build(BuildContext context) {
+    final borderRadius = BorderRadius.circular(AppSpacing.radiusLg + 4);
+
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
         color: AppColors.surface,
-        borderRadius: BorderRadius.circular(AppSpacing.radiusLg + 4),
+        borderRadius: borderRadius,
+        boxShadow: AppSpacing.floatingShadow,
       ),
-      child: Column(
-        children: [
-          for (var i = 0; i < items.length; i++) ...[
-            _QuotaHistoryRow(item: items[i]),
-            if (i < items.length - 1)
-              const Padding(
-                padding: EdgeInsets.only(left: 68, right: AppSpacing.md),
-                child: Divider(),
-              ),
-          ],
-        ],
+      child: ClipRRect(
+        borderRadius: borderRadius,
+        child: Material(
+          type: MaterialType.transparency,
+          child: Column(
+            children: [
+              for (var i = 0; i < items.length; i++) ...[
+                _QuotaHistoryRow(
+                  item: items[i],
+                  onTap: onItemTap == null ? null : () => onItemTap!(items[i]),
+                ),
+                if (i < items.length - 1)
+                  const Padding(
+                    padding: EdgeInsets.only(left: 72, right: AppSpacing.md),
+                    child: Divider(),
+                  ),
+              ],
+            ],
+          ),
+        ),
       ),
     );
   }
 }
 
 class _QuotaHistoryRow extends StatelessWidget {
-  const _QuotaHistoryRow({required this.item});
+  const _QuotaHistoryRow({
+    required this.item,
+    this.onTap,
+  });
 
   final QuotaHistory item;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -50,19 +71,26 @@ class _QuotaHistoryRow extends StatelessWidget {
         ? IconsaxPlusBold.tick_circle
         : IconsaxPlusBold.key;
 
-    return Padding(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.md,
-        vertical: AppSpacing.sm + 2,
-      ),
-      child: Row(
-        children: [
-          Container(
-            width: 40,
-            height: 40,
-            decoration: BoxDecoration(shape: BoxShape.circle, color: badgeBg),
-            child: Center(child: Icon(icon, size: 18, color: accentColor)),
-          ),
+    return InkWell(
+      onTap: onTap,
+      splashFactory: NoSplash.splashFactory,
+      highlightColor: AppColors.background.withValues(alpha: 0.7),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.md,
+          vertical: AppSpacing.sm + 2,
+        ),
+        child: Row(
+          children: [
+            Container(
+              width: 44,
+              height: 44,
+              decoration: BoxDecoration(
+                color: badgeBg,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Center(child: Icon(icon, size: 18, color: accentColor)),
+            ),
           const SizedBox(width: AppSpacing.sm),
           Expanded(
             child: Column(
@@ -112,9 +140,16 @@ class _QuotaHistoryRow extends StatelessWidget {
                   color: AppColors.textSecondary,
                 ),
               ),
-            ],
-          ),
-        ],
+              ],
+            ),
+            const SizedBox(width: AppSpacing.xs),
+            const Icon(
+              IconsaxPlusLinear.arrow_right_3,
+              size: 14,
+              color: AppColors.textTertiary,
+            ),
+          ],
+        ),
       ),
     );
   }

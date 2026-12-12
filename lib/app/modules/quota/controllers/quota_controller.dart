@@ -14,22 +14,22 @@ class QuotaController extends GetxController {
   final periodHistory = <QuotaHistory>[
     const QuotaHistory(
       periodLabel: '1 - 7 Des',
-      usageSummary: 'Rp 420rb / Rp 500rb',
-      deltaLabel: '+Rp 80rb',
+      usageSummary: 'Rp 420rb / 500rb',
+      deltaLabel: 'Sisa 80rb',
       statusLabel: 'Hemat',
       isWithinLimit: true,
     ),
     const QuotaHistory(
       periodLabel: '24 - 30 Nov',
-      usageSummary: 'Rp 550rb / Rp 500rb',
-      deltaLabel: '-Rp 50rb',
+      usageSummary: 'Rp 550rb / 500rb',
+      deltaLabel: 'Lewat 50rb',
       statusLabel: 'Nego 1x',
       isWithinLimit: false,
     ),
     const QuotaHistory(
       periodLabel: '17 - 23 Nov',
-      usageSummary: 'Rp 380rb / Rp 500rb',
-      deltaLabel: '+Rp 120rb',
+      usageSummary: 'Rp 380rb / 500rb',
+      deltaLabel: 'Sisa 120rb',
       statusLabel: 'Hemat',
       isWithinLimit: true,
     ),
