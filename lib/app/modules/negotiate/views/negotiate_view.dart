@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../theme/theme.dart';
+import '../../../widgets/negotiate_request_card.dart';
+import '../../../widgets/top_bar.dart';
 import '../controllers/negotiate_controller.dart';
 
 class NegotiateView extends GetView<NegotiateController> {
@@ -9,11 +11,26 @@ class NegotiateView extends GetView<NegotiateController> {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
+    return Scaffold(
       body: SafeArea(
-        child: Padding(
-          padding: AppSpacing.screenPadding,
-          child: Text('Nego', style: AppTypography.greeting),
+        bottom: false,
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(
+            AppSpacing.lg,
+            AppSpacing.md,
+            AppSpacing.lg,
+            104,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const TopBar(title: 'Nego'),
+              const SizedBox(height: AppSpacing.lg),
+              NegotiateRequestCard(
+                reasonController: controller.reasonController,
+              ),
+            ],
+          ),
         ),
       ),
     );
