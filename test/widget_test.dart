@@ -42,5 +42,7 @@ void main() {
       tester.widget<IndexedStack>(find.byType(IndexedStack).first).index,
       3,
     );
+    expect(find.text('Pengaturan'), findsOneWidget);
+    expect(find.text('Keluar Akun'), findsOneWidget);
   });
 }

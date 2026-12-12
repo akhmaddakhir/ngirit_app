@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 
 import '../../../theme/theme.dart';
 import '../../../widgets/profile_header_card.dart';
+import '../../../widgets/profile_menu_list.dart';
 import '../../../widgets/top_bar.dart';
 import '../controllers/profile_controller.dart';
 
@@ -30,6 +32,48 @@ class ProfileView extends GetView<ProfileController> {
                 () => ProfileHeaderCard(
                   name: controller.userName.value,
                   email: controller.email.value,
+                ),
+              ),
+              const SizedBox(height: AppSpacing.lg),
+              const ProfileMenuList(
+                items: [
+                  ProfileMenuItem(
+                    title: 'Pengaturan',
+                    icon: IconsaxPlusLinear.setting_2,
+                  ),
+                  ProfileMenuItem(
+                    title: 'Keamanan',
+                    icon: IconsaxPlusLinear.shield_tick,
+                  ),
+                  ProfileMenuItem(
+                    title: 'Bantuan & Dukungan',
+                    icon: IconsaxPlusLinear.headphone,
+                  ),
+                  ProfileMenuItem(
+                    title: 'Tentang',
+                    icon: IconsaxPlusLinear.document_text,
+                    trailingText: 'v1.0.0',
+                  ),
+                ],
+              ),
+              const SizedBox(height: AppSpacing.md),
+              SizedBox(
+                width: double.infinity,
+                height: 52,
+                child: ElevatedButton.icon(
+                  onPressed: () {},
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.surface,
+                    foregroundColor: AppColors.dangerText,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
+                    ),
+                  ),
+                  icon: Transform.flip(
+                    flipX: true,
+                    child: const Icon(IconsaxPlusLinear.logout, size: 18),
+                  ),
+                  label: const Text('Keluar Akun'),
                 ),
               ),
             ],
