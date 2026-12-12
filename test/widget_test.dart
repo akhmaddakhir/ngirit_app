@@ -34,6 +34,7 @@ void main() {
       tester.widget<IndexedStack>(find.byType(IndexedStack).first).index,
       2,
     );
+    expect(find.text('Riwayat Nego'), findsOneWidget);
 
     await tester.tap(find.byIcon(IconsaxPlusLinear.user));
     await tester.pumpAndSettle();

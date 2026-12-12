@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../theme/theme.dart';
+import '../../../widgets/negotiate_history_list.dart';
 import '../../../widgets/negotiate_request_card.dart';
 import '../../../widgets/top_bar.dart';
 import '../controllers/negotiate_controller.dart';
@@ -28,6 +29,29 @@ class NegotiateView extends GetView<NegotiateController> {
               const SizedBox(height: AppSpacing.lg),
               NegotiateRequestCard(
                 reasonController: controller.reasonController,
+              ),
+              const SizedBox(height: AppSpacing.xl),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  const Text(
+                    'Riwayat Nego',
+                    style: AppTypography.titleMedium,
+                  ),
+                  Text(
+                    'Lihat semua',
+                    style: AppTypography.labelMedium.copyWith(
+                      fontWeight: FontWeight.w500,
+                      color: AppColors.primary,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: AppSpacing.sm),
+              Obx(
+                () => NegotiateHistoryList(
+                  items: controller.requestHistory.toList(),
+                ),
               ),
             ],
           ),
