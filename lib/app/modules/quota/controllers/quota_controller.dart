@@ -18,6 +18,11 @@ class QuotaController extends GetxController {
       deltaLabel: 'Sisa 80rb',
       statusLabel: 'Hemat',
       isWithinLimit: true,
+      spentLabel: 'Rp 420.000',
+      limitLabel: 'Rp 500.000',
+      deltaAmountLabel: 'Rp 80.000',
+      dailyAverageLabel: 'Rp 60.000',
+      progress: 0.84,
     ),
     const QuotaHistory(
       periodLabel: '24 - 30 Nov',
@@ -25,6 +30,11 @@ class QuotaController extends GetxController {
       deltaLabel: 'Lewat 50rb',
       statusLabel: 'Nego 1x',
       isWithinLimit: false,
+      spentLabel: 'Rp 550.000',
+      limitLabel: 'Rp 500.000',
+      deltaAmountLabel: 'Rp 50.000',
+      dailyAverageLabel: 'Rp 78.571',
+      progress: 1.0,
     ),
     const QuotaHistory(
       periodLabel: '17 - 23 Nov',
@@ -32,6 +42,11 @@ class QuotaController extends GetxController {
       deltaLabel: 'Sisa 120rb',
       statusLabel: 'Hemat',
       isWithinLimit: true,
+      spentLabel: 'Rp 380.000',
+      limitLabel: 'Rp 500.000',
+      deltaAmountLabel: 'Rp 120.000',
+      dailyAverageLabel: 'Rp 54.285',
+      progress: 0.76,
     ),
   ].obs;
 

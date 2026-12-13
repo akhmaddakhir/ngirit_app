@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../routes/app_pages.dart';
 import '../../../theme/theme.dart';
 import '../../../widgets/date_picker_sheet.dart';
 import '../../../widgets/period_selector.dart';
@@ -96,8 +97,11 @@ class QuotaView extends GetView<QuotaController> {
               ),
               const SizedBox(height: AppSpacing.sm),
               Obx(
-                () =>
-                    QuotaHistoryList(items: controller.periodHistory.toList()),
+                () => QuotaHistoryList(
+                  items: controller.periodHistory.toList(),
+                  onItemTap: (item) =>
+                      Get.toNamed(Routes.quotaDetail, arguments: item),
+                ),
               ),
             ],
           ),

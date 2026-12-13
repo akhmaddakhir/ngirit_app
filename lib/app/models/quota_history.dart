@@ -5,6 +5,11 @@ class QuotaHistory {
     required this.deltaLabel,
     required this.statusLabel,
     required this.isWithinLimit,
+    required this.spentLabel,
+    required this.limitLabel,
+    required this.deltaAmountLabel,
+    required this.dailyAverageLabel,
+    required this.progress,
   });
 
   final String periodLabel;
@@ -12,4 +17,9 @@ class QuotaHistory {
   final String deltaLabel;
   final String statusLabel;
   final bool isWithinLimit;
+  final String spentLabel;
+  final String limitLabel;
+  final String deltaAmountLabel;
+  final String dailyAverageLabel;
+  final double progress;
 }
