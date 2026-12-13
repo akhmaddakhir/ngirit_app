@@ -9,12 +9,14 @@ class ProfileMenuItem {
     required this.icon,
     this.trailingText,
     this.onTap,
+    this.showChevron = true,
   });
 
   final String title;
   final IconData icon;
   final String? trailingText;
   final VoidCallback? onTap;
+  final bool showChevron;
 }
 
 class ProfileMenuList extends StatelessWidget {
@@ -107,12 +109,14 @@ class _ProfileMenuRow extends StatelessWidget {
                 ),
               ),
             ],
-            const SizedBox(width: AppSpacing.xs),
-            const Icon(
-              IconsaxPlusLinear.arrow_right_3,
-              size: 14,
-              color: AppColors.textTertiary,
-            ),
+            if (item.showChevron) ...[
+              const SizedBox(width: AppSpacing.xs),
+              const Icon(
+                IconsaxPlusLinear.arrow_right_3,
+                size: 14,
+                color: AppColors.textTertiary,
+              ),
+            ],
           ],
         ),
       ),

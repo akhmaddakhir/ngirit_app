@@ -58,6 +58,7 @@ class ProfileView extends GetView<ProfileController> {
                     title: 'Tentang',
                     icon: IconsaxPlusLinear.document_text,
                     trailingText: 'v1.0.0',
+                    showChevron: false,
                   ),
                 ],
               ),
