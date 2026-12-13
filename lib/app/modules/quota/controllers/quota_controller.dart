@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:iconsax_plus/iconsax_plus.dart';
 
+import '../../../models/negotiate_history.dart';
 import '../../../models/quota_history.dart';
 import '../../../models/spending_category.dart';
 import '../../../theme/theme.dart';
@@ -104,6 +105,15 @@ class QuotaController extends GetxController {
           percentage: 12,
           color: AppColors.categoryBills,
           softColor: AppColors.categoryBillsSoft,
+        ),
+      ],
+      negotiations: [
+        NegotiateHistory(
+          reason: 'Beli obat demam',
+          dateLabel: '28 Nov · 21:05',
+          statusLabel: 'Disetujui',
+          detailLabel: '15 mnt',
+          isApproved: true,
         ),
       ],
     ),

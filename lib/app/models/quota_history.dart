@@ -1,3 +1,4 @@
+import 'negotiate_history.dart';
 import 'spending_category.dart';
 
 class QuotaHistory {
@@ -13,6 +14,7 @@ class QuotaHistory {
     required this.dailyAverageLabel,
     required this.progress,
     this.categories = const [],
+    this.negotiations = const [],
   });
 
   final String periodLabel;
@@ -26,4 +28,5 @@ class QuotaHistory {
   final String dailyAverageLabel;
   final double progress;
   final List<SpendingCategory> categories;
+  final List<NegotiateHistory> negotiations;
 }
