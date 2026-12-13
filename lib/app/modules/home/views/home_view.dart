@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 
 import '../../../theme/theme.dart';
+import '../../../widgets/empty_state_card.dart';
 import '../../../widgets/quota_card.dart';
 import '../../../widgets/spending_category_card.dart';
 import '../../../widgets/top_bar.dart';
@@ -59,6 +61,14 @@ class HomeView extends GetView<HomeController> {
                     ],
                   ],
                 ),
+              ),
+              const SizedBox(height: AppSpacing.xl),
+              const EmptyStateCard(
+                icon: IconsaxPlusLinear.receipt_2,
+                title: 'Belum ada pengeluaran',
+                message:
+                    'Transaksi e-wallet selama periode aktif akan muncul otomatis di sini.',
+                actionLabel: 'Atur Jatah',
               ),
             ],
           ),
