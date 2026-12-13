@@ -37,21 +37,22 @@ class ProfileView extends GetView<ProfileController> {
                 ),
               ),
               const SizedBox(height: AppSpacing.lg),
-              const ProfileMenuList(
+              ProfileMenuList(
                 items: [
                   ProfileMenuItem(
                     title: 'Pengaturan',
                     icon: IconsaxPlusLinear.setting_2,
+                    onTap: () => Get.toNamed(Routes.settings),
                   ),
-                  ProfileMenuItem(
+                  const ProfileMenuItem(
                     title: 'Keamanan',
                     icon: IconsaxPlusLinear.shield_tick,
                   ),
-                  ProfileMenuItem(
+                  const ProfileMenuItem(
                     title: 'Bantuan & Dukungan',
                     icon: IconsaxPlusLinear.headphone,
                   ),
-                  ProfileMenuItem(
+                  const ProfileMenuItem(
                     title: 'Tentang',
                     icon: IconsaxPlusLinear.document_text,
                     trailingText: 'v1.0.0',

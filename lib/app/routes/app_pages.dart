@@ -13,6 +13,7 @@ import '../modules/notifications/views/notifications_view.dart';
 import '../modules/profile/bindings/profile_binding.dart';
 import '../modules/profile/views/edit_profile_view.dart';
 import '../modules/profile/views/profile_view.dart';
+import '../modules/profile/views/settings_view.dart';
 import '../modules/quota/bindings/quota_binding.dart';
 import '../modules/quota/views/quota_detail_view.dart';
 import '../modules/quota/views/quota_history_view.dart';
@@ -70,6 +71,10 @@ class AppPages {
     GetPage(
       name: _Paths.editProfile,
       page: () => const EditProfileView(),
+    ),
+    GetPage(
+      name: _Paths.settings,
+      page: () => const SettingsView(),
     ),
     GetPage(
       name: _Paths.notifications,
