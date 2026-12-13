@@ -13,6 +13,7 @@ abstract class Routes {
   static const profile = _Paths.profile;
   static const editProfile = _Paths.editProfile;
   static const settings = _Paths.settings;
+  static const security = _Paths.security;
   static const notifications = _Paths.notifications;
 }
 
@@ -29,5 +30,6 @@ abstract class _Paths {
   static const profile = '/profile';
   static const editProfile = '/profile/edit';
   static const settings = '/profile/settings';
+  static const security = '/profile/security';
   static const notifications = '/notifications';
 }

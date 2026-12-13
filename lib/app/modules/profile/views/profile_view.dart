@@ -44,9 +44,10 @@ class ProfileView extends GetView<ProfileController> {
                     icon: IconsaxPlusLinear.setting_2,
                     onTap: () => Get.toNamed(Routes.settings),
                   ),
-                  const ProfileMenuItem(
+                  ProfileMenuItem(
                     title: 'Keamanan',
                     icon: IconsaxPlusLinear.shield_tick,
+                    onTap: () => Get.toNamed(Routes.security),
                   ),
                   const ProfileMenuItem(
                     title: 'Bantuan & Dukungan',
