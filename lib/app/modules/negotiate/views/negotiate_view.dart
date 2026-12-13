@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:iconsax_plus/iconsax_plus.dart';
@@ -30,9 +32,16 @@ class NegotiateView extends GetView<NegotiateController> {
             children: [
               const TopBar(title: 'Nego'),
               const SizedBox(height: AppSpacing.lg),
-              NegotiateRequestCard(
-                reasonController: controller.reasonController,
-              ),
+              Obx(() {
+                final photoPath = controller.capturedPhotoPath.value;
+                return NegotiateRequestCard(
+                  reasonController: controller.reasonController,
+                  capturedPhoto:
+                      photoPath == null ? null : FileImage(File(photoPath)),
+                  onCaptureTap: controller.captureLivePhoto,
+                  onClearPhotoTap: controller.clearCapturedPhoto,
+                );
+              }),
               const SizedBox(height: AppSpacing.xl),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,

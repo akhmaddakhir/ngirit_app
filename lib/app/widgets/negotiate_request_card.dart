@@ -7,12 +7,16 @@ class NegotiateRequestCard extends StatelessWidget {
   const NegotiateRequestCard({
     super.key,
     required this.reasonController,
+    this.capturedPhoto,
     this.onCaptureTap,
+    this.onClearPhotoTap,
     this.onSubmitTap,
   });
 
   final TextEditingController reasonController;
+  final ImageProvider? capturedPhoto;
   final VoidCallback? onCaptureTap;
+  final VoidCallback? onClearPhotoTap;
   final VoidCallback? onSubmitTap;
 
   @override
@@ -36,43 +40,112 @@ class NegotiateRequestCard extends StatelessWidget {
               decoration: BoxDecoration(
                 color: AppColors.background,
                 borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
+                image: capturedPhoto != null
+                    ? DecorationImage(image: capturedPhoto!, fit: BoxFit.cover)
+                    : null,
               ),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Container(
-                    width: 52,
-                    height: 52,
-                    decoration: const BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: AppColors.primarySoft,
+              child: capturedPhoto != null
+                  ? Stack(
+                      children: [
+                        if (onClearPhotoTap != null)
+                          Positioned(
+                            top: AppSpacing.sm,
+                            right: AppSpacing.sm,
+                            child: GestureDetector(
+                              onTap: onClearPhotoTap,
+                              child: Container(
+                                width: 32,
+                                height: 32,
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  color: AppColors.textPrimary.withValues(
+                                    alpha: 0.65,
+                                  ),
+                                ),
+                                child: const Center(
+                                  child: Icon(
+                                    Icons.close_rounded,
+                                    size: 18,
+                                    color: AppColors.textOnPrimary,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        Positioned(
+                          right: AppSpacing.sm,
+                          bottom: AppSpacing.sm,
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: AppSpacing.sm,
+                              vertical: 6,
+                            ),
+                            decoration: BoxDecoration(
+                              color: AppColors.textPrimary.withValues(
+                                alpha: 0.72,
+                              ),
+                              borderRadius: BorderRadius.circular(
+                                AppSpacing.radiusPill,
+                              ),
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                const Icon(
+                                  IconsaxPlusBold.camera,
+                                  size: 14,
+                                  color: AppColors.textOnPrimary,
+                                ),
+                                const SizedBox(width: 6),
+                                Text(
+                                  'Foto Ulang',
+                                  style: AppTypography.caption.copyWith(
+                                    fontWeight: FontWeight.w600,
+                                    color: AppColors.textOnPrimary,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ],
+                    )
+                  : Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Container(
+                          width: 52,
+                          height: 52,
+                          decoration: const BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: AppColors.primarySoft,
+                          ),
+                          child: const Center(
+                            child: Icon(
+                              IconsaxPlusBold.camera,
+                              size: 24,
+                              color: AppColors.primary,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: AppSpacing.sm),
+                        Text(
+                          'Ambil Foto Live',
+                          style: AppTypography.bodyLarge.copyWith(
+                            fontSize: 15,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          'Foto kondisi langsung untuk verifikasi',
+                          style: AppTypography.caption.copyWith(
+                            fontWeight: FontWeight.w500,
+                            color: AppColors.textSecondary,
+                          ),
+                        ),
+                      ],
                     ),
-                    child: const Center(
-                      child: Icon(
-                        IconsaxPlusBold.camera,
-                        size: 24,
-                        color: AppColors.primary,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: AppSpacing.sm),
-                  Text(
-                    'Ambil Foto Live',
-                    style: AppTypography.bodyLarge.copyWith(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    'Foto kondisi langsung untuk verifikasi',
-                    style: AppTypography.caption.copyWith(
-                      fontWeight: FontWeight.w400,
-                      color: AppColors.textSecondary,
-                    ),
-                  ),
-                ],
-              ),
             ),
           ),
           const SizedBox(height: AppSpacing.lg),

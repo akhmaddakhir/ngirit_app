@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:image_picker/image_picker.dart';
 
 import '../../../models/negotiate_history.dart';
 
 class NegotiateController extends GetxController {
   final reasonController = TextEditingController();
+  final _imagePicker = ImagePicker();
+  final capturedPhotoPath = RxnString();
 
   final requestHistory = <NegotiateHistory>[
     const NegotiateHistory(
@@ -34,6 +37,21 @@ class NegotiateController extends GetxController {
           'Tidak termasuk kebutuhan darurat. Pembayaran tetap dikunci agar jatah periode ini tetap aman.',
     ),
   ].obs;
+
+  Future<void> captureLivePhoto() async {
+    final photo = await _imagePicker.pickImage(
+      source: ImageSource.camera,
+      imageQuality: 80,
+      maxWidth: 1280,
+    );
+    if (photo != null) {
+      capturedPhotoPath.value = photo.path;
+    }
+  }
+
+  void clearCapturedPhoto() {
+    capturedPhotoPath.value = null;
+  }
 
   @override
   void onClose() {
