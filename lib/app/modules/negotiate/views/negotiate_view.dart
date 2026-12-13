@@ -6,6 +6,8 @@ import 'package:iconsax_plus/iconsax_plus.dart';
 
 import '../../../routes/app_pages.dart';
 import '../../../theme/theme.dart';
+import '../../../widgets/active_negotiate_card.dart';
+import '../../../widgets/confirm_popup.dart';
 import '../../../widgets/empty_state_card.dart';
 import '../../../widgets/negotiate_history_list.dart';
 import '../../../widgets/negotiate_request_card.dart';
@@ -14,6 +16,20 @@ import '../controllers/negotiate_controller.dart';
 
 class NegotiateView extends GetView<NegotiateController> {
   const NegotiateView({super.key});
+
+  Future<void> _confirmLockNow(BuildContext context) async {
+    final confirmed = await ConfirmPopup.show(
+      context,
+      icon: IconsaxPlusLinear.lock_1,
+      title: 'Kunci kembali sekarang?',
+      message:
+          'Waktu izin darurat akan diakhiri dan akses QRIS & transfer langsung dikunci lagi.',
+      confirmLabel: 'Kunci',
+    );
+    if (confirmed) {
+      controller.endUnlockSession();
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -33,6 +49,15 @@ class NegotiateView extends GetView<NegotiateController> {
               const TopBar(title: 'Nego'),
               const SizedBox(height: AppSpacing.lg),
               Obx(() {
+                if (controller.isUnlockActive.value) {
+                  return ActiveNegotiateCard(
+                    countdownText: controller.formattedCountdown,
+                    progress: controller.countdownProgress,
+                    reason: controller.activeReason.value,
+                    onLockNowTap: () => _confirmLockNow(context),
+                  );
+                }
+
                 final photoPath = controller.capturedPhotoPath.value;
                 return NegotiateRequestCard(
                   reasonController: controller.reasonController,
@@ -40,6 +65,7 @@ class NegotiateView extends GetView<NegotiateController> {
                       photoPath == null ? null : FileImage(File(photoPath)),
                   onCaptureTap: controller.captureLivePhoto,
                   onClearPhotoTap: controller.clearCapturedPhoto,
+                  onSubmitTap: controller.submitRequest,
                 );
               }),
               const SizedBox(height: AppSpacing.xl),

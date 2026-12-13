@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
@@ -5,9 +7,15 @@ import 'package:image_picker/image_picker.dart';
 import '../../../models/negotiate_history.dart';
 
 class NegotiateController extends GetxController {
+  static const int unlockDurationSeconds = 15 * 60;
+
   final reasonController = TextEditingController();
   final _imagePicker = ImagePicker();
   final capturedPhotoPath = RxnString();
+  final isUnlockActive = false.obs;
+  final remainingSeconds = unlockDurationSeconds.obs;
+  final activeReason = ''.obs;
+  Timer? _countdownTimer;
 
   final requestHistory = <NegotiateHistory>[
     const NegotiateHistory(
@@ -53,8 +61,43 @@ class NegotiateController extends GetxController {
     capturedPhotoPath.value = null;
   }
 
+  String get formattedCountdown {
+    final total = remainingSeconds.value;
+    final minutes = (total ~/ 60).toString().padLeft(2, '0');
+    final seconds = (total % 60).toString().padLeft(2, '0');
+    return '$minutes:$seconds';
+  }
+
+  double get countdownProgress =>
+      remainingSeconds.value / unlockDurationSeconds;
+
+  void submitRequest() {
+    final trimmed = reasonController.text.trim();
+    activeReason.value = trimmed.isEmpty ? 'Kebutuhan darurat' : trimmed;
+    remainingSeconds.value = unlockDurationSeconds;
+    isUnlockActive.value = true;
+    reasonController.clear();
+    capturedPhotoPath.value = null;
+
+    _countdownTimer?.cancel();
+    _countdownTimer = Timer.periodic(const Duration(seconds: 1), (_) {
+      if (remainingSeconds.value <= 1) {
+        endUnlockSession();
+      } else {
+        remainingSeconds.value--;
+      }
+    });
+  }
+
+  void endUnlockSession() {
+    _countdownTimer?.cancel();
+    _countdownTimer = null;
+    isUnlockActive.value = false;
+  }
+
   @override
   void onClose() {
+    _countdownTimer?.cancel();
     reasonController.dispose();
     super.onClose();
   }
