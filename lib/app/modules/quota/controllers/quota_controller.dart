@@ -114,6 +114,8 @@ class QuotaController extends GetxController {
           statusLabel: 'Disetujui',
           detailLabel: '15 mnt',
           isApproved: true,
+          aiNote:
+              'Kebutuhan kesehatan mendesak diterima. Akses pembayaran dibuka sementara selama 15 menit.',
         ),
       ],
     ),

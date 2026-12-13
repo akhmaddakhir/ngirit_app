@@ -5,6 +5,7 @@ import '../modules/home/views/home_view.dart';
 import '../modules/navigation/bindings/navigation_binding.dart';
 import '../modules/navigation/views/navigation_view.dart';
 import '../modules/negotiate/bindings/negotiate_binding.dart';
+import '../modules/negotiate/views/negotiate_detail_view.dart';
 import '../modules/negotiate/views/negotiate_view.dart';
 import '../modules/notifications/bindings/notifications_binding.dart';
 import '../modules/notifications/views/notifications_view.dart';
@@ -45,6 +46,10 @@ class AppPages {
       name: _Paths.negotiate,
       page: () => const NegotiateView(),
       binding: NegotiateBinding(),
+    ),
+    GetPage(
+      name: _Paths.negotiateDetail,
+      page: () => const NegotiateDetailView(),
     ),
     GetPage(
       name: _Paths.profile,

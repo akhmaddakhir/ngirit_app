@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../models/quota_history.dart';
+import '../../../routes/app_pages.dart';
 import '../../../theme/theme.dart';
 import '../../../widgets/negotiate_history_list.dart';
 import '../../../widgets/quota_period_summary_card.dart';
@@ -81,7 +82,11 @@ class QuotaDetailView extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: AppSpacing.sm),
-                NegotiateHistoryList(items: item.negotiations),
+                NegotiateHistoryList(
+                  items: item.negotiations,
+                  onItemTap: (nego) =>
+                      Get.toNamed(Routes.negotiateDetail, arguments: nego),
+                ),
               ],
             ],
           ),

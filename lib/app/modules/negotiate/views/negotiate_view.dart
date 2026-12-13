@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../routes/app_pages.dart';
 import '../../../theme/theme.dart';
 import '../../../widgets/negotiate_history_list.dart';
 import '../../../widgets/negotiate_request_card.dart';
@@ -51,6 +52,8 @@ class NegotiateView extends GetView<NegotiateController> {
               Obx(
                 () => NegotiateHistoryList(
                   items: controller.requestHistory.toList(),
+                  onItemTap: (item) =>
+                      Get.toNamed(Routes.negotiateDetail, arguments: item),
                 ),
               ),
             ],
