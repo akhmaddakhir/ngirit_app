@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import '../../../models/quota_history.dart';
 import '../../../theme/theme.dart';
 import '../../../widgets/quota_period_summary_card.dart';
+import '../../../widgets/spending_category_card.dart';
 
 class QuotaDetailView extends StatelessWidget {
   const QuotaDetailView({super.key});
@@ -55,6 +56,21 @@ class QuotaDetailView extends StatelessWidget {
               ),
               const SizedBox(height: AppSpacing.lg),
               QuotaPeriodSummaryCard(item: item),
+              if (item.categories.isNotEmpty) ...[
+                const SizedBox(height: AppSpacing.xl),
+                Text(
+                  'Rincian Pengeluaran',
+                  style: AppTypography.titleMedium.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.sm),
+                for (var i = 0; i < item.categories.length; i++) ...[
+                  SpendingCategoryCard(category: item.categories[i]),
+                  if (i < item.categories.length - 1)
+                    const SizedBox(height: AppSpacing.sm),
+                ],
+              ],
             ],
           ),
         ),

@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 
 import '../../../models/quota_history.dart';
+import '../../../models/spending_category.dart';
+import '../../../theme/theme.dart';
 
 enum QuotaPeriodType { daily, weekly, monthly, custom }
 
@@ -23,6 +26,40 @@ class QuotaController extends GetxController {
       deltaAmountLabel: 'Rp 80.000',
       dailyAverageLabel: 'Rp 60.000',
       progress: 0.84,
+      categories: [
+        SpendingCategory(
+          name: 'Makanan',
+          amountLabel: 'Rp 189rb',
+          icon: IconsaxPlusBold.reserve,
+          percentage: 45,
+          color: AppColors.categoryFood,
+          softColor: AppColors.categoryFoodSoft,
+        ),
+        SpendingCategory(
+          name: 'Transport',
+          amountLabel: 'Rp 105rb',
+          icon: IconsaxPlusBold.car,
+          percentage: 25,
+          color: AppColors.categoryTransport,
+          softColor: AppColors.categoryTransportSoft,
+        ),
+        SpendingCategory(
+          name: 'Belanja',
+          amountLabel: 'Rp 76rb',
+          icon: IconsaxPlusBold.bag_2,
+          percentage: 18,
+          color: AppColors.categoryShopping,
+          softColor: AppColors.categoryShoppingSoft,
+        ),
+        SpendingCategory(
+          name: 'Tagihan',
+          amountLabel: 'Rp 50rb',
+          icon: IconsaxPlusBold.receipt_2,
+          percentage: 12,
+          color: AppColors.categoryBills,
+          softColor: AppColors.categoryBillsSoft,
+        ),
+      ],
     ),
     const QuotaHistory(
       periodLabel: '24 - 30 Nov',
@@ -35,6 +72,40 @@ class QuotaController extends GetxController {
       deltaAmountLabel: 'Rp 50.000',
       dailyAverageLabel: 'Rp 78.571',
       progress: 1.0,
+      categories: [
+        SpendingCategory(
+          name: 'Makanan',
+          amountLabel: 'Rp 209rb',
+          icon: IconsaxPlusBold.reserve,
+          percentage: 38,
+          color: AppColors.categoryFood,
+          softColor: AppColors.categoryFoodSoft,
+        ),
+        SpendingCategory(
+          name: 'Transport',
+          amountLabel: 'Rp 154rb',
+          icon: IconsaxPlusBold.car,
+          percentage: 28,
+          color: AppColors.categoryTransport,
+          softColor: AppColors.categoryTransportSoft,
+        ),
+        SpendingCategory(
+          name: 'Belanja',
+          amountLabel: 'Rp 121rb',
+          icon: IconsaxPlusBold.bag_2,
+          percentage: 22,
+          color: AppColors.categoryShopping,
+          softColor: AppColors.categoryShoppingSoft,
+        ),
+        SpendingCategory(
+          name: 'Tagihan',
+          amountLabel: 'Rp 66rb',
+          icon: IconsaxPlusBold.receipt_2,
+          percentage: 12,
+          color: AppColors.categoryBills,
+          softColor: AppColors.categoryBillsSoft,
+        ),
+      ],
     ),
     const QuotaHistory(
       periodLabel: '17 - 23 Nov',
@@ -47,6 +118,40 @@ class QuotaController extends GetxController {
       deltaAmountLabel: 'Rp 120.000',
       dailyAverageLabel: 'Rp 54.285',
       progress: 0.76,
+      categories: [
+        SpendingCategory(
+          name: 'Makanan',
+          amountLabel: 'Rp 167rb',
+          icon: IconsaxPlusBold.reserve,
+          percentage: 44,
+          color: AppColors.categoryFood,
+          softColor: AppColors.categoryFoodSoft,
+        ),
+        SpendingCategory(
+          name: 'Transport',
+          amountLabel: 'Rp 91rb',
+          icon: IconsaxPlusBold.car,
+          percentage: 24,
+          color: AppColors.categoryTransport,
+          softColor: AppColors.categoryTransportSoft,
+        ),
+        SpendingCategory(
+          name: 'Belanja',
+          amountLabel: 'Rp 69rb',
+          icon: IconsaxPlusBold.bag_2,
+          percentage: 18,
+          color: AppColors.categoryShopping,
+          softColor: AppColors.categoryShoppingSoft,
+        ),
+        SpendingCategory(
+          name: 'Tagihan',
+          amountLabel: 'Rp 53rb',
+          icon: IconsaxPlusBold.receipt_2,
+          percentage: 14,
+          color: AppColors.categoryBills,
+          softColor: AppColors.categoryBillsSoft,
+        ),
+      ],
     ),
   ].obs;
 

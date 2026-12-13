@@ -1,3 +1,5 @@
+import 'spending_category.dart';
+
 class QuotaHistory {
   const QuotaHistory({
     required this.periodLabel,
@@ -10,6 +12,7 @@ class QuotaHistory {
     required this.deltaAmountLabel,
     required this.dailyAverageLabel,
     required this.progress,
+    this.categories = const [],
   });
 
   final String periodLabel;
@@ -22,4 +25,5 @@ class QuotaHistory {
   final String deltaAmountLabel;
   final String dailyAverageLabel;
   final double progress;
+  final List<SpendingCategory> categories;
 }
