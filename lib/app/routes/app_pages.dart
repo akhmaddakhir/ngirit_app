@@ -12,6 +12,7 @@ import '../modules/notifications/bindings/notifications_binding.dart';
 import '../modules/notifications/views/notifications_view.dart';
 import '../modules/profile/bindings/profile_binding.dart';
 import '../modules/profile/views/edit_profile_view.dart';
+import '../modules/profile/views/help_view.dart';
 import '../modules/profile/views/profile_view.dart';
 import '../modules/profile/views/security_view.dart';
 import '../modules/profile/views/settings_view.dart';
@@ -80,6 +81,10 @@ class AppPages {
     GetPage(
       name: _Paths.security,
       page: () => const SecurityView(),
+    ),
+    GetPage(
+      name: _Paths.help,
+      page: () => const HelpView(),
     ),
     GetPage(
       name: _Paths.notifications,
