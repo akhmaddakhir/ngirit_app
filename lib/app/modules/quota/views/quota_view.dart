@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 
 import '../../../routes/app_pages.dart';
 import '../../../theme/theme.dart';
 import '../../../widgets/date_picker_sheet.dart';
+import '../../../widgets/empty_state_card.dart';
 import '../../../widgets/period_selector.dart';
 import '../../../widgets/quota_history_list.dart';
 import '../../../widgets/quota_limit_card.dart';
@@ -100,13 +102,21 @@ class QuotaView extends GetView<QuotaController> {
                 ],
               ),
               const SizedBox(height: AppSpacing.sm),
-              Obx(
-                () => QuotaHistoryList(
+              Obx(() {
+                if (controller.periodHistory.isEmpty) {
+                  return const EmptyStateCard(
+                    icon: IconsaxPlusLinear.calendar_1,
+                    title: 'Belum ada catatan jatah',
+                    message:
+                        'Riwayat periode jatah yang sudah selesai akan tersimpan di sini.',
+                  );
+                }
+                return QuotaHistoryList(
                   items: controller.periodHistory.toList(),
                   onItemTap: (item) =>
                       Get.toNamed(Routes.quotaDetail, arguments: item),
-                ),
-              ),
+                );
+              }),
             ],
           ),
         ),

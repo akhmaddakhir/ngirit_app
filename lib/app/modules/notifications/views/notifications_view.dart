@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 
 import '../../../theme/theme.dart';
+import '../../../widgets/empty_state_card.dart';
 import '../../../widgets/notification_list.dart';
 import '../controllers/notifications_controller.dart';
 
@@ -77,6 +79,15 @@ class NotificationsView extends GetView<NotificationsController> {
               Obx(() {
                 final today = controller.todayItems;
                 final earlier = controller.earlierItems;
+
+                if (today.isEmpty && earlier.isEmpty) {
+                  return const EmptyStateCard(
+                    icon: IconsaxPlusLinear.notification,
+                    title: 'Belum ada notifikasi',
+                    message:
+                        'Peringatan jatah, blokir transaksi, dan status izin akan muncul di sini.',
+                  );
+                }
 
                 return Column(
                   crossAxisAlignment: CrossAxisAlignment.start,

@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 
 import '../../../routes/app_pages.dart';
 import '../../../theme/theme.dart';
+import '../../../widgets/empty_state_card.dart';
 import '../../../widgets/quota_history_list.dart';
 import '../controllers/quota_controller.dart';
 
@@ -117,6 +119,15 @@ class _QuotaHistoryViewState extends State<QuotaHistoryView> {
                       .where((item) => !item.isWithinLimit)
                       .toList(),
                 };
+
+                if (filtered.isEmpty) {
+                  return const EmptyStateCard(
+                    icon: IconsaxPlusLinear.calendar_1,
+                    title: 'Belum ada catatan',
+                    message:
+                        'Tidak ada catatan jatah untuk filter yang dipilih.',
+                  );
+                }
 
                 return QuotaHistoryList(
                   items: filtered,

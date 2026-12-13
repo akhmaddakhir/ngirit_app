@@ -49,8 +49,17 @@ class HomeView extends GetView<HomeController> {
                 style: AppTypography.titleMedium,
               ),
               const SizedBox(height: AppSpacing.sm),
-              Obx(
-                () => Column(
+              Obx(() {
+                if (controller.spendingCategories.isEmpty) {
+                  return const EmptyStateCard(
+                    icon: IconsaxPlusLinear.receipt_2,
+                    title: 'Belum ada pengeluaran',
+                    message:
+                        'Transaksi e-wallet selama periode aktif akan muncul otomatis di sini.',
+                    actionLabel: 'Atur Jatah',
+                  );
+                }
+                return Column(
                   children: [
                     for (var i = 0; i < controller.spendingCategories.length; i++) ...[
                       SpendingCategoryCard(
@@ -60,16 +69,8 @@ class HomeView extends GetView<HomeController> {
                         const SizedBox(height: AppSpacing.sm),
                     ],
                   ],
-                ),
-              ),
-              const SizedBox(height: AppSpacing.xl),
-              const EmptyStateCard(
-                icon: IconsaxPlusLinear.receipt_2,
-                title: 'Belum ada pengeluaran',
-                message:
-                    'Transaksi e-wallet selama periode aktif akan muncul otomatis di sini.',
-                actionLabel: 'Atur Jatah',
-              ),
+                );
+              }),
             ],
           ),
         ),

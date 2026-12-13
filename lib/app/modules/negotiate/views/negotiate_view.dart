@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 
 import '../../../routes/app_pages.dart';
 import '../../../theme/theme.dart';
+import '../../../widgets/empty_state_card.dart';
 import '../../../widgets/negotiate_history_list.dart';
 import '../../../widgets/negotiate_request_card.dart';
 import '../../../widgets/top_bar.dart';
@@ -53,13 +55,21 @@ class NegotiateView extends GetView<NegotiateController> {
                 ],
               ),
               const SizedBox(height: AppSpacing.sm),
-              Obx(
-                () => NegotiateHistoryList(
+              Obx(() {
+                if (controller.requestHistory.isEmpty) {
+                  return const EmptyStateCard(
+                    icon: IconsaxPlusLinear.key,
+                    title: 'Belum ada riwayat nego',
+                    message:
+                        'Pengajuan izin darurat yang pernah kamu kirim akan tampil di sini.',
+                  );
+                }
+                return NegotiateHistoryList(
                   items: controller.requestHistory.toList(),
                   onItemTap: (item) =>
                       Get.toNamed(Routes.negotiateDetail, arguments: item),
-                ),
-              ),
+                );
+              }),
             ],
           ),
         ),

@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 
 import '../../../routes/app_pages.dart';
 import '../../../theme/theme.dart';
+import '../../../widgets/empty_state_card.dart';
 import '../../../widgets/negotiate_history_list.dart';
 import '../controllers/negotiate_controller.dart';
 
@@ -118,6 +120,15 @@ class _NegotiateHistoryViewState extends State<NegotiateHistoryView> {
                       .where((item) => !item.isApproved)
                       .toList(),
                 };
+
+                if (filtered.isEmpty) {
+                  return const EmptyStateCard(
+                    icon: IconsaxPlusLinear.key,
+                    title: 'Belum ada riwayat',
+                    message:
+                        'Tidak ada pengajuan nego untuk filter yang dipilih.',
+                  );
+                }
 
                 return NegotiateHistoryList(
                   items: filtered,
