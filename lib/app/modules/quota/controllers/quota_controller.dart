@@ -14,6 +14,7 @@ class QuotaController extends GetxController {
   final selectedPeriod = QuotaPeriodType.weekly.obs;
   final currentAmount = 500000.obs;
   final customEndDate = Rxn<DateTime>();
+  final isQuotaActive = false.obs;
 
   final periodHistory = <QuotaHistory>[
     const QuotaHistory(
@@ -233,6 +234,21 @@ class QuotaController extends GetxController {
       return 'Pilih tanggal';
     }
     return '${endDate.day} ${_months[endDate.month - 1]} ${endDate.year}';
+  }
+
+  String get periodTypeLabel {
+    return switch (selectedPeriod.value) {
+      QuotaPeriodType.daily => 'Harian',
+      QuotaPeriodType.weekly => 'Mingguan',
+      QuotaPeriodType.monthly => 'Bulanan',
+      QuotaPeriodType.custom => 'Custom',
+    };
+  }
+
+  void activateQuota() {
+    if (currentAmount.value > 0) {
+      isQuotaActive.value = true;
+    }
   }
 
   void selectPeriod(QuotaPeriodType type) {

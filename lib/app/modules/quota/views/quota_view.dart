@@ -4,6 +4,7 @@ import 'package:iconsax_plus/iconsax_plus.dart';
 
 import '../../../routes/app_pages.dart';
 import '../../../theme/theme.dart';
+import '../../../widgets/active_quota_card.dart';
 import '../../../widgets/confirm_popup.dart';
 import '../../../widgets/date_picker_sheet.dart';
 import '../../../widgets/empty_state_card.dart';
@@ -42,7 +43,7 @@ class QuotaView extends GetView<QuotaController> {
     final amountText = controller.formatThousands(
       controller.currentAmount.value,
     );
-    await ConfirmPopup.show(
+    final confirmed = await ConfirmPopup.show(
       context,
       icon: IconsaxPlusLinear.lock_1,
       title: 'Aktifkan jatah Rp $amountText?',
@@ -50,6 +51,9 @@ class QuotaView extends GetView<QuotaController> {
           'Batas jatah akan terkunci sampai periode berakhir (${controller.periodEndLabel}).',
       confirmLabel: 'Aktifkan',
     );
+    if (confirmed) {
+      controller.activateQuota();
+    }
   }
 
   @override
@@ -70,32 +74,45 @@ class QuotaView extends GetView<QuotaController> {
               const TopBar(title: 'Jatah'),
               const SizedBox(height: AppSpacing.lg),
               Obx(() {
+                if (controller.isQuotaActive.value) {
+                  return ActiveQuotaCard(
+                    amountText: controller.formatThousands(
+                      controller.currentAmount.value,
+                    ),
+                    periodTypeLabel: controller.periodTypeLabel,
+                    dailyEstimateLabel: controller.dailyEstimateLabel,
+                    periodEndLabel: controller.periodEndLabel,
+                  );
+                }
+
                 final selected = controller.selectedPeriod.value;
-                return PeriodSelector(
-                  labels: _mainPeriods.map((item) => item.label).toList(),
-                  selectedIndex: _mainPeriods.indexWhere(
-                    (item) => item.type == selected,
-                  ),
-                  isCustomSelected: selected == QuotaPeriodType.custom,
-                  onSelect: (index) =>
-                      controller.selectPeriod(_mainPeriods[index].type),
-                  onCustomTap: () => _pickCustomDate(context),
+                return Column(
+                  children: [
+                    PeriodSelector(
+                      labels: _mainPeriods.map((item) => item.label).toList(),
+                      selectedIndex: _mainPeriods.indexWhere(
+                        (item) => item.type == selected,
+                      ),
+                      isCustomSelected: selected == QuotaPeriodType.custom,
+                      onSelect: (index) =>
+                          controller.selectPeriod(_mainPeriods[index].type),
+                      onCustomTap: () => _pickCustomDate(context),
+                    ),
+                    const SizedBox(height: AppSpacing.md),
+                    QuotaLimitCard(
+                      amountController: controller.amountController,
+                      onAmountChanged: controller.onAmountTextChanged,
+                      dailyEstimateLabel: controller.dailyEstimateLabel,
+                      presets: controller.quickPresets,
+                      activeAmount: controller.currentAmount.value,
+                      formatPreset: controller.formatShortPreset,
+                      onSelectPreset: controller.setAmount,
+                      periodEndLabel: controller.periodEndLabel,
+                      onActivateTap: () => _confirmActivateQuota(context),
+                    ),
+                  ],
                 );
               }),
-              const SizedBox(height: AppSpacing.md),
-              Obx(
-                () => QuotaLimitCard(
-                  amountController: controller.amountController,
-                  onAmountChanged: controller.onAmountTextChanged,
-                  dailyEstimateLabel: controller.dailyEstimateLabel,
-                  presets: controller.quickPresets,
-                  activeAmount: controller.currentAmount.value,
-                  formatPreset: controller.formatShortPreset,
-                  onSelectPreset: controller.setAmount,
-                  periodEndLabel: controller.periodEndLabel,
-                  onActivateTap: () => _confirmActivateQuota(context),
-                ),
-              ),
               const SizedBox(height: AppSpacing.xl),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
