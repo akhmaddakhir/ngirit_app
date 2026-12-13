@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:iconsax_plus/iconsax_plus.dart';
 
+import '../routes/app_pages.dart';
 import '../theme/theme.dart';
 
 class TopBar extends StatelessWidget {
@@ -83,7 +85,8 @@ class TopBar extends StatelessWidget {
         ),
         const SizedBox(width: AppSpacing.sm),
         GestureDetector(
-          onTap: onNotificationTap,
+          onTap:
+              onNotificationTap ?? () => Get.toNamed(Routes.notifications),
           child: Container(
             width: 48,
             height: 48,
