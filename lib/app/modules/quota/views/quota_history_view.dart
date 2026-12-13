@@ -1,0 +1,133 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+
+import '../../../routes/app_pages.dart';
+import '../../../theme/theme.dart';
+import '../../../widgets/quota_history_list.dart';
+import '../controllers/quota_controller.dart';
+
+enum _QuotaHistoryFilter { all, withinLimit, exceeded }
+
+class QuotaHistoryView extends StatefulWidget {
+  const QuotaHistoryView({super.key});
+
+  @override
+  State<QuotaHistoryView> createState() => _QuotaHistoryViewState();
+}
+
+class _QuotaHistoryViewState extends State<QuotaHistoryView> {
+  _QuotaHistoryFilter _selectedFilter = _QuotaHistoryFilter.all;
+
+  static const _filters = [
+    (type: _QuotaHistoryFilter.all, label: 'Semua'),
+    (type: _QuotaHistoryFilter.withinLimit, label: 'Hemat'),
+    (type: _QuotaHistoryFilter.exceeded, label: 'Nego'),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    final controller = Get.find<QuotaController>();
+
+    return Scaffold(
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(
+            AppSpacing.lg,
+            AppSpacing.md,
+            AppSpacing.lg,
+            AppSpacing.xl,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: Get.back,
+                    child: const SizedBox(
+                      width: 36,
+                      height: 44,
+                      child: Align(
+                        alignment: Alignment.centerLeft,
+                        child: Icon(
+                          Icons.arrow_back_ios_new_rounded,
+                          size: 20,
+                          color: AppColors.textPrimary,
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: AppSpacing.xs),
+                  Expanded(
+                    child: Text(
+                      'Catatan Jatah',
+                      style: AppTypography.titleLarge.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: AppSpacing.md),
+              Row(
+                children: [
+                  for (var i = 0; i < _filters.length; i++) ...[
+                    GestureDetector(
+                      onTap: () =>
+                          setState(() => _selectedFilter = _filters[i].type),
+                      child: AnimatedContainer(
+                        duration: const Duration(milliseconds: 180),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: AppSpacing.md,
+                          vertical: 9,
+                        ),
+                        decoration: BoxDecoration(
+                          color: _selectedFilter == _filters[i].type
+                              ? AppColors.textPrimary
+                              : AppColors.surface,
+                          borderRadius: BorderRadius.circular(
+                            AppSpacing.radiusPill,
+                          ),
+                        ),
+                        child: Text(
+                          _filters[i].label,
+                          style: AppTypography.labelMedium.copyWith(
+                            fontWeight: FontWeight.w600,
+                            color: _selectedFilter == _filters[i].type
+                                ? AppColors.textOnPrimary
+                                : AppColors.textSecondary,
+                          ),
+                        ),
+                      ),
+                    ),
+                    if (i < _filters.length - 1)
+                      const SizedBox(width: AppSpacing.xs),
+                  ],
+                ],
+              ),
+              const SizedBox(height: AppSpacing.lg),
+              Obx(() {
+                final filtered = switch (_selectedFilter) {
+                  _QuotaHistoryFilter.all => controller.periodHistory.toList(),
+                  _QuotaHistoryFilter.withinLimit => controller.periodHistory
+                      .where((item) => item.isWithinLimit)
+                      .toList(),
+                  _QuotaHistoryFilter.exceeded => controller.periodHistory
+                      .where((item) => !item.isWithinLimit)
+                      .toList(),
+                };
+
+                return QuotaHistoryList(
+                  items: filtered,
+                  onItemTap: (item) =>
+                      Get.toNamed(Routes.quotaDetail, arguments: item),
+                );
+              }),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

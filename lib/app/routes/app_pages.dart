@@ -13,6 +13,7 @@ import '../modules/profile/bindings/profile_binding.dart';
 import '../modules/profile/views/profile_view.dart';
 import '../modules/quota/bindings/quota_binding.dart';
 import '../modules/quota/views/quota_detail_view.dart';
+import '../modules/quota/views/quota_history_view.dart';
 import '../modules/quota/views/quota_view.dart';
 
 part 'app_routes.dart';
@@ -41,6 +42,10 @@ class AppPages {
     GetPage(
       name: _Paths.quotaDetail,
       page: () => const QuotaDetailView(),
+    ),
+    GetPage(
+      name: _Paths.quotaHistory,
+      page: () => const QuotaHistoryView(),
     ),
     GetPage(
       name: _Paths.negotiate,

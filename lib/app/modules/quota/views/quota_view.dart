@@ -86,11 +86,15 @@ class QuotaView extends GetView<QuotaController> {
                     'Catatan Jatah',
                     style: AppTypography.titleMedium,
                   ),
-                  Text(
-                    'Lihat semua',
-                    style: AppTypography.labelMedium.copyWith(
-                      fontWeight: FontWeight.w500,
-                      color: AppColors.primary,
+                  GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => Get.toNamed(Routes.quotaHistory),
+                    child: Text(
+                      'Lihat semua',
+                      style: AppTypography.labelMedium.copyWith(
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.primary,
+                      ),
                     ),
                   ),
                 ],
