@@ -10,6 +10,7 @@ class ProfileController extends GetxController {
   final hideBalance = false.obs;
   final notificationsEnabled = true.obs;
   final darkMode = false.obs;
+  final selectedLanguage = 'Indonesia'.obs;
   final cacheSizeLabel = '12 MB'.obs;
 
   void updateName(String value) {

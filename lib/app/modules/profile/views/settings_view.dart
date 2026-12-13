@@ -188,15 +188,11 @@ class SettingsView extends GetView<ProfileController> {
                     padding: EdgeInsets.only(left: 64, right: AppSpacing.md),
                     child: Divider(),
                   ),
-                  _SettingsRow(
-                    icon: IconsaxPlusLinear.global,
-                    title: 'Bahasa',
-                    trailing: Text(
-                      'Indonesia',
-                      style: AppTypography.bodyMedium.copyWith(
-                        fontWeight: FontWeight.w500,
-                        color: AppColors.textSecondary,
-                      ),
+                  Obx(
+                    () => _LanguageSettingRow(
+                      selectedLanguage: controller.selectedLanguage.value,
+                      onSelect: (value) =>
+                          controller.selectedLanguage.value = value,
                     ),
                   ),
                   const Padding(
@@ -361,6 +357,179 @@ class _SettingsSwitch extends StatelessWidget {
               ],
             ),
           ),
+        ),
+      ),
+    );
+  }
+}
+
+class _LanguageSettingRow extends StatefulWidget {
+  const _LanguageSettingRow({
+    required this.selectedLanguage,
+    required this.onSelect,
+  });
+
+  final String selectedLanguage;
+  final ValueChanged<String> onSelect;
+
+  @override
+  State<_LanguageSettingRow> createState() => _LanguageSettingRowState();
+}
+
+class _LanguageSettingRowState extends State<_LanguageSettingRow> {
+  static const _languages = ['Indonesia', 'English'];
+  final _layerLink = LayerLink();
+  OverlayEntry? _overlayEntry;
+
+  bool get _isExpanded => _overlayEntry != null;
+
+  @override
+  void dispose() {
+    _removeOverlay();
+    super.dispose();
+  }
+
+  void _toggleDropdown() {
+    if (_isExpanded) {
+      _removeOverlay();
+    } else {
+      _showOverlay();
+    }
+    setState(() {});
+  }
+
+  void _removeOverlay() {
+    _overlayEntry?.remove();
+    _overlayEntry = null;
+  }
+
+  void _select(String language) {
+    widget.onSelect(language);
+    _removeOverlay();
+    setState(() {});
+  }
+
+  void _showOverlay() {
+    _overlayEntry = OverlayEntry(
+      builder: (context) => Stack(
+        children: [
+          Positioned.fill(
+            child: GestureDetector(
+              behavior: HitTestBehavior.translucent,
+              onTap: _toggleDropdown,
+            ),
+          ),
+          CompositedTransformFollower(
+            link: _layerLink,
+            showWhenUnlinked: false,
+            targetAnchor: Alignment.bottomRight,
+            followerAnchor: Alignment.topRight,
+            offset: const Offset(0, 8),
+            child: Material(
+              color: Colors.transparent,
+              child: Container(
+                width: 176,
+                decoration: BoxDecoration(
+                  color: AppColors.surface,
+                  borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+                  border: Border.all(color: AppColors.border, width: 0.8),
+                  boxShadow: const [
+                    BoxShadow(
+                      color: Color(0x18000000),
+                      blurRadius: 20,
+                      offset: Offset(0, 8),
+                    ),
+                  ],
+                ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    for (var i = 0; i < _languages.length; i++) ...[
+                      GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: () => _select(_languages[i]),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: AppSpacing.md,
+                            vertical: 12,
+                          ),
+                          child: Row(
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  _languages[i],
+                                  style: AppTypography.bodyMedium.copyWith(
+                                    fontSize: 14,
+                                    fontWeight:
+                                        widget.selectedLanguage == _languages[i]
+                                            ? FontWeight.w600
+                                            : FontWeight.w500,
+                                    color:
+                                        widget.selectedLanguage == _languages[i]
+                                            ? AppColors.textPrimary
+                                            : AppColors.textSecondary,
+                                  ),
+                                ),
+                              ),
+                              if (widget.selectedLanguage == _languages[i])
+                                const Icon(
+                                  IconsaxPlusBold.tick_circle,
+                                  size: 18,
+                                  color: AppColors.primary,
+                                ),
+                            ],
+                          ),
+                        ),
+                      ),
+                      if (i < _languages.length - 1)
+                        const Padding(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: AppSpacing.sm,
+                          ),
+                          child: Divider(),
+                        ),
+                    ],
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+    Overlay.of(context).insert(_overlayEntry!);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return _SettingsRow(
+      icon: IconsaxPlusLinear.global,
+      title: 'Bahasa',
+      onTap: _toggleDropdown,
+      trailing: CompositedTransformTarget(
+        link: _layerLink,
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              widget.selectedLanguage,
+              style: AppTypography.bodyMedium.copyWith(
+                fontWeight: FontWeight.w500,
+                color: AppColors.textSecondary,
+              ),
+            ),
+            const SizedBox(width: 4),
+            AnimatedRotation(
+              turns: _isExpanded ? 0.5 : 0,
+              duration: const Duration(milliseconds: 200),
+              curve: Curves.easeOutCubic,
+              child: const Icon(
+                Icons.keyboard_arrow_down_rounded,
+                size: 20,
+                color: AppColors.textSecondary,
+              ),
+            ),
+          ],
         ),
       ),
     );
