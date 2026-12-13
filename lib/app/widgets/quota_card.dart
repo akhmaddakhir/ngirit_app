@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 
 import '../theme/theme.dart';
 
@@ -9,12 +10,16 @@ class QuotaCard extends StatelessWidget {
     required this.usedAmount,
     required this.periodUntil,
     this.progress = 0,
+    this.isBalanceHidden = false,
+    this.onToggleBalanceVisibility,
   });
 
   final String remainingAmount;
   final String usedAmount;
   final String periodUntil;
   final double progress;
+  final bool isBalanceHidden;
+  final VoidCallback? onToggleBalanceVisibility;
 
   static const int _tickCount = 32;
 
@@ -79,15 +84,70 @@ class QuotaCard extends StatelessWidget {
                             ),
                           ),
                           const SizedBox(height: AppSpacing.xs),
-                          Text(
-                            remainingAmount,
-                            style: AppTypography.displayAmount.copyWith(
-                              fontSize: 38,
-                              letterSpacing: -1.1,
-                              color: AppColors.textOnPrimary,
-                            ),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
+                          Row(
+                            children: [
+                              Flexible(
+                                child: Text.rich(
+                                  remainingAmount.startsWith('Rp ')
+                                      ? TextSpan(
+                                          children: [
+                                            TextSpan(
+                                              text: 'Rp ',
+                                              style: AppTypography.titleLarge
+                                                  .copyWith(
+                                                    fontSize: 20,
+                                                    fontWeight: FontWeight.w500,
+                                                    color: AppColors
+                                                        .textOnPrimary
+                                                        .withValues(
+                                                          alpha: 0.82,
+                                                        ),
+                                                  ),
+                                            ),
+                                            TextSpan(
+                                              text: remainingAmount.substring(
+                                                3,
+                                              ),
+                                            ),
+                                          ],
+                                        )
+                                      : TextSpan(text: remainingAmount),
+                                  style: AppTypography.displayAmount.copyWith(
+                                    fontSize: 38,
+                                    letterSpacing: -1.1,
+                                    color: AppColors.textOnPrimary,
+                                  ),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                              if (onToggleBalanceVisibility != null) ...[
+                                const SizedBox(width: 4),
+                                GestureDetector(
+                                  behavior: HitTestBehavior.opaque,
+                                  onTap: onToggleBalanceVisibility,
+                                  child: Padding(
+                                    padding: const EdgeInsets.fromLTRB(
+                                      6,
+                                      8,
+                                      6,
+                                      4,
+                                    ),
+                                    child: Icon(
+                                      isBalanceHidden
+                                          ? IconsaxPlusLinear.eye_slash
+                                          : IconsaxPlusLinear.eye,
+                                      size: 20,
+                                      color: AppColors.textOnPrimary,
+                                      shadows: AppSpacing.boldIconStroke(
+                                        AppColors.textOnPrimary,
+                                        offset: 0.25,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ],
                           ),
                           const SizedBox(height: AppSpacing.lg),
                           SizedBox(

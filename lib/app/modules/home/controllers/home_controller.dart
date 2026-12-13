@@ -10,6 +10,11 @@ class HomeController extends GetxController {
   final usedAmount = 'Rp 290.000'.obs;
   final periodUntil = '14 Des'.obs;
   final usageProgress = 0.58.obs;
+  final isBalanceHidden = false.obs;
+
+  void toggleBalanceVisibility() {
+    isBalanceHidden.value = !isBalanceHidden.value;
+  }
 
   final spendingCategories = <SpendingCategory>[
     const SpendingCategory(

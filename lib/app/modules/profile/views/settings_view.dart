@@ -132,21 +132,6 @@ class SettingsView extends GetView<ProfileController> {
                       ),
                     ),
                   ),
-                  const Padding(
-                    padding: EdgeInsets.only(left: 64, right: AppSpacing.md),
-                    child: Divider(),
-                  ),
-                  Obx(
-                    () => _SettingsRow(
-                      icon: IconsaxPlusLinear.eye_slash,
-                      title: 'Sembunyikan Nominal',
-                      trailing: _SettingsSwitch(
-                        value: controller.hideBalance.value,
-                        onChanged: (value) =>
-                            controller.hideBalance.value = value,
-                      ),
-                    ),
-                  ),
                 ],
               ),
               const SizedBox(height: AppSpacing.xl),

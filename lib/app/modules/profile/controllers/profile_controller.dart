@@ -7,7 +7,6 @@ class ProfileController extends GetxController {
   final warningThreshold = 20.obs;
   final warningThresholdController = TextEditingController(text: '20');
   final autoRenewPeriod = true.obs;
-  final hideBalance = false.obs;
   final notificationsEnabled = true.obs;
   final darkMode = false.obs;
   final selectedLanguage = 'Indonesia'.obs;

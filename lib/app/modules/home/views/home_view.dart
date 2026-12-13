@@ -7,6 +7,7 @@ import '../../../widgets/empty_state_card.dart';
 import '../../../widgets/quota_card.dart';
 import '../../../widgets/spending_category_card.dart';
 import '../../../widgets/top_bar.dart';
+import '../../navigation/controllers/navigation_controller.dart';
 import '../controllers/home_controller.dart';
 
 class HomeView extends GetView<HomeController> {
@@ -32,17 +33,26 @@ class HomeView extends GetView<HomeController> {
                   title: controller.userName.value,
                   subtitle: controller.greeting,
                   showProfile: true,
+                  onProfileTap: () =>
+                      Get.find<NavigationController>().selectTab(3),
                 ),
               ),
               const SizedBox(height: AppSpacing.xl),
-              Obx(
-                () => QuotaCard(
-                  remainingAmount: controller.remainingAmount.value,
-                  usedAmount: controller.usedAmount.value,
+              Obx(() {
+                final hideBalance = controller.isBalanceHidden.value;
+                return QuotaCard(
+                  remainingAmount: hideBalance
+                      ? 'Rp ••••••'
+                      : controller.remainingAmount.value,
+                  usedAmount: hideBalance
+                      ? 'Rp ••••••'
+                      : controller.usedAmount.value,
                   periodUntil: controller.periodUntil.value,
                   progress: controller.usageProgress.value,
-                ),
-              ),
+                  isBalanceHidden: hideBalance,
+                  onToggleBalanceVisibility: controller.toggleBalanceVisibility,
+                );
+              }),
               const SizedBox(height: AppSpacing.xl),
               const Text(
                 'Ringkasan Pengeluaran',
