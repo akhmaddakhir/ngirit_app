@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 
 import '../../../theme/theme.dart';
 import '../../../widgets/faq_list_card.dart';
+import '../../../widgets/profile_menu_list.dart';
 
 class HelpView extends StatelessWidget {
   const HelpView({super.key});
@@ -82,6 +84,27 @@ class HelpView extends StatelessWidget {
               ),
               const SizedBox(height: AppSpacing.sm),
               const FaqListCard(items: _faqs),
+              const SizedBox(height: AppSpacing.xl),
+              Text(
+                'Hubungi Kami',
+                style: AppTypography.titleMedium.copyWith(
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              const SizedBox(height: AppSpacing.sm),
+              const ProfileMenuList(
+                items: [
+                  ProfileMenuItem(
+                    title: 'Email Bantuan',
+                    icon: IconsaxPlusLinear.sms,
+                    trailingText: 'support@ngirit.app',
+                  ),
+                  ProfileMenuItem(
+                    title: 'Laporkan Masalah',
+                    icon: IconsaxPlusLinear.message_question,
+                  ),
+                ],
+              ),
             ],
           ),
         ),
