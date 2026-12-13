@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:iconsax_plus/iconsax_plus.dart';
 
 import '../../../theme/theme.dart';
+import '../../../widgets/confirm_popup.dart';
 
 class SecurityView extends StatefulWidget {
   const SecurityView({super.key});
@@ -28,25 +29,67 @@ class _SecurityViewState extends State<SecurityView> {
     super.dispose();
   }
 
+  bool get _hasUnsavedChanges =>
+      _currentPasswordController.text.isNotEmpty ||
+      _newPasswordController.text.isNotEmpty ||
+      _confirmPasswordController.text.isNotEmpty;
+
+  Future<void> _handleBack() async {
+    if (!_hasUnsavedChanges) {
+      Get.back();
+      return;
+    }
+    final discard = await ConfirmPopup.show(
+      context,
+      icon: IconsaxPlusLinear.warning_2,
+      title: 'Perubahan belum disimpan',
+      message: 'Kata sandi yang kamu ketik akan hilang jika keluar sekarang.',
+      confirmLabel: 'Keluar',
+    );
+    if (discard) {
+      Get.back();
+    }
+  }
+
+  Future<void> _savePassword() async {
+    final confirmed = await ConfirmPopup.show(
+      context,
+      icon: IconsaxPlusLinear.lock_1,
+      title: 'Simpan kata sandi baru?',
+      message: 'Kata sandi akunmu akan diperbarui untuk login berikutnya.',
+      confirmLabel: 'Simpan',
+    );
+    if (confirmed) {
+      Get.back();
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(
-            AppSpacing.lg,
-            AppSpacing.md,
-            AppSpacing.lg,
-            AppSpacing.xl,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  GestureDetector(
-                    behavior: HitTestBehavior.opaque,
-                    onTap: Get.back,
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) {
+        if (!didPop) {
+          _handleBack();
+        }
+      },
+      child: Scaffold(
+        body: SafeArea(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.lg,
+              AppSpacing.md,
+              AppSpacing.lg,
+              AppSpacing.xl,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: _handleBack,
                     child: const SizedBox(
                       width: 36,
                       height: 44,
@@ -117,7 +160,7 @@ class _SecurityViewState extends State<SecurityView> {
                 width: double.infinity,
                 height: 52,
                 child: ElevatedButton(
-                  onPressed: () {},
+                  onPressed: _savePassword,
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.textPrimary,
                     foregroundColor: AppColors.textOnPrimary,
@@ -133,6 +176,7 @@ class _SecurityViewState extends State<SecurityView> {
             ],
           ),
         ),
+      ),
       ),
     );
   }

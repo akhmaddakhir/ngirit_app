@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:iconsax_plus/iconsax_plus.dart';
 
 import '../../../theme/theme.dart';
+import '../../../widgets/confirm_popup.dart';
 import '../controllers/profile_controller.dart';
 
 class SettingsView extends GetView<ProfileController> {
@@ -203,7 +204,21 @@ class SettingsView extends GetView<ProfileController> {
                     () => _SettingsRow(
                       icon: IconsaxPlusLinear.trash,
                       title: 'Bersihkan Cache',
-                      onTap: controller.clearCache,
+                      onTap: controller.cacheSizeLabel.value == '0 MB'
+                          ? null
+                          : () async {
+                              final confirmed = await ConfirmPopup.show(
+                                context,
+                                icon: IconsaxPlusLinear.trash,
+                                title: 'Bersihkan cache?',
+                                message:
+                                    'File sementara (${controller.cacheSizeLabel.value}) akan dihapus tanpa memengaruhi data akunmu.',
+                                confirmLabel: 'Bersihkan',
+                              );
+                              if (confirmed) {
+                                controller.clearCache();
+                              }
+                            },
                       trailing: Text(
                         controller.cacheSizeLabel.value,
                         style: AppTypography.bodyMedium.copyWith(

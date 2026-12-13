@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:iconsax_plus/iconsax_plus.dart';
 
 import '../../../theme/theme.dart';
+import '../../../widgets/confirm_popup.dart';
 import '../controllers/profile_controller.dart';
 
 class EditProfileView extends StatefulWidget {
@@ -32,30 +33,66 @@ class _EditProfileViewState extends State<EditProfileView> {
     super.dispose();
   }
 
-  void _save() {
-    _controller.updateName(_nameController.text);
-    Get.back();
+  bool get _hasUnsavedChanges =>
+      _nameController.text.trim() != _controller.userName.value;
+
+  Future<void> _handleBack() async {
+    if (!_hasUnsavedChanges) {
+      Get.back();
+      return;
+    }
+    final discard = await ConfirmPopup.show(
+      context,
+      icon: IconsaxPlusLinear.warning_2,
+      title: 'Perubahan belum disimpan',
+      message: 'Perubahan pada profilmu akan hilang jika keluar sekarang.',
+      confirmLabel: 'Keluar',
+    );
+    if (discard) {
+      Get.back();
+    }
+  }
+
+  Future<void> _save() async {
+    final confirmed = await ConfirmPopup.show(
+      context,
+      icon: IconsaxPlusLinear.user_edit,
+      title: 'Simpan perubahan profil?',
+      message: 'Nama profilmu akan diperbarui di seluruh aplikasi.',
+      confirmLabel: 'Simpan',
+    );
+    if (confirmed) {
+      _controller.updateName(_nameController.text);
+      Get.back();
+    }
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(
-            AppSpacing.lg,
-            AppSpacing.md,
-            AppSpacing.lg,
-            AppSpacing.xl,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  GestureDetector(
-                    behavior: HitTestBehavior.opaque,
-                    onTap: Get.back,
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) {
+        if (!didPop) {
+          _handleBack();
+        }
+      },
+      child: Scaffold(
+        body: SafeArea(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.lg,
+              AppSpacing.md,
+              AppSpacing.lg,
+              AppSpacing.xl,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: _handleBack,
                     child: const SizedBox(
                       width: 36,
                       height: 44,
@@ -217,6 +254,7 @@ class _EditProfileViewState extends State<EditProfileView> {
             ],
           ),
         ),
+      ),
       ),
     );
   }

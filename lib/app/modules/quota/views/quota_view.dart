@@ -4,6 +4,7 @@ import 'package:iconsax_plus/iconsax_plus.dart';
 
 import '../../../routes/app_pages.dart';
 import '../../../theme/theme.dart';
+import '../../../widgets/confirm_popup.dart';
 import '../../../widgets/date_picker_sheet.dart';
 import '../../../widgets/empty_state_card.dart';
 import '../../../widgets/period_selector.dart';
@@ -35,6 +36,20 @@ class QuotaView extends GetView<QuotaController> {
     if (pickedDate != null) {
       controller.setCustomEndDate(pickedDate);
     }
+  }
+
+  Future<void> _confirmActivateQuota(BuildContext context) async {
+    final amountText = controller.formatThousands(
+      controller.currentAmount.value,
+    );
+    await ConfirmPopup.show(
+      context,
+      icon: IconsaxPlusLinear.lock_1,
+      title: 'Aktifkan jatah Rp $amountText?',
+      message:
+          'Batas jatah akan terkunci sampai periode berakhir (${controller.periodEndLabel}).',
+      confirmLabel: 'Aktifkan',
+    );
   }
 
   @override
@@ -78,6 +93,7 @@ class QuotaView extends GetView<QuotaController> {
                   formatPreset: controller.formatShortPreset,
                   onSelectPreset: controller.setAmount,
                   periodEndLabel: controller.periodEndLabel,
+                  onActivateTap: () => _confirmActivateQuota(context),
                 ),
               ),
               const SizedBox(height: AppSpacing.xl),

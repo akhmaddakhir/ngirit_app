@@ -4,6 +4,7 @@ import 'package:iconsax_plus/iconsax_plus.dart';
 
 import '../../../routes/app_pages.dart';
 import '../../../theme/theme.dart';
+import '../../../widgets/confirm_popup.dart';
 import '../../../widgets/profile_header_card.dart';
 import '../../../widgets/profile_menu_list.dart';
 import '../../../widgets/top_bar.dart';
@@ -67,7 +68,16 @@ class ProfileView extends GetView<ProfileController> {
                 width: double.infinity,
                 height: 52,
                 child: ElevatedButton.icon(
-                  onPressed: () {},
+                  onPressed: () => ConfirmPopup.show(
+                    context,
+                    icon: IconsaxPlusLinear.logout,
+                    flipIconHorizontal: true,
+                    title: 'Keluar dari akun?',
+                    message:
+                        'Kamu perlu masuk lagi untuk memantau jatah dan riwayat transaksimu.',
+                    confirmLabel: 'Keluar',
+                    isDestructive: true,
+                  ),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.surface,
                     foregroundColor: AppColors.dangerText,
