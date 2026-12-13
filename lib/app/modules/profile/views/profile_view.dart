@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:iconsax_plus/iconsax_plus.dart';
 
+import '../../../routes/app_pages.dart';
 import '../../../theme/theme.dart';
 import '../../../widgets/profile_header_card.dart';
 import '../../../widgets/profile_menu_list.dart';
@@ -32,6 +33,7 @@ class ProfileView extends GetView<ProfileController> {
                 () => ProfileHeaderCard(
                   name: controller.userName.value,
                   email: controller.email.value,
+                  onEditTap: () => Get.toNamed(Routes.editProfile),
                 ),
               ),
               const SizedBox(height: AppSpacing.lg),

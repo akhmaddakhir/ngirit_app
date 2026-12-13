@@ -11,6 +11,7 @@ import '../modules/negotiate/views/negotiate_view.dart';
 import '../modules/notifications/bindings/notifications_binding.dart';
 import '../modules/notifications/views/notifications_view.dart';
 import '../modules/profile/bindings/profile_binding.dart';
+import '../modules/profile/views/edit_profile_view.dart';
 import '../modules/profile/views/profile_view.dart';
 import '../modules/quota/bindings/quota_binding.dart';
 import '../modules/quota/views/quota_detail_view.dart';
@@ -65,6 +66,10 @@ class AppPages {
       name: _Paths.profile,
       page: () => const ProfileView(),
       binding: ProfileBinding(),
+    ),
+    GetPage(
+      name: _Paths.editProfile,
+      page: () => const EditProfileView(),
     ),
     GetPage(
       name: _Paths.notifications,
