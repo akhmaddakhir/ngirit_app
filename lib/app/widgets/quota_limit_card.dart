@@ -4,7 +4,7 @@ import 'package:iconsax_plus/iconsax_plus.dart';
 
 import '../theme/theme.dart';
 
-class QuotaLimitCard extends StatelessWidget {
+class QuotaLimitCard extends StatefulWidget {
   const QuotaLimitCard({
     super.key,
     required this.amountController,
@@ -27,6 +27,25 @@ class QuotaLimitCard extends StatelessWidget {
   final ValueChanged<int> onSelectPreset;
   final String periodEndLabel;
   final VoidCallback? onActivateTap;
+
+  @override
+  State<QuotaLimitCard> createState() => _QuotaLimitCardState();
+}
+
+class _QuotaLimitCardState extends State<QuotaLimitCard> {
+  final _amountFocusNode = FocusNode();
+
+  @override
+  void dispose() {
+    _amountFocusNode.dispose();
+    super.dispose();
+  }
+
+  void _focusAmount() {
+    _amountFocusNode.requestFocus();
+    final length = widget.amountController.text.length;
+    widget.amountController.selection = TextSelection.collapsed(offset: length);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -53,45 +72,59 @@ class QuotaLimitCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: AppSpacing.xs),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.baseline,
-            textBaseline: TextBaseline.alphabetic,
-            children: [
-              Text(
-                'Rp',
-                style: AppTypography.titleLarge.copyWith(
+          GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: _focusAmount,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Text(
+                  'Rp',
+                  style: AppTypography.titleLarge.copyWith(
+                    color: AppColors.textTertiary,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+                const SizedBox(width: 6),
+                IntrinsicWidth(
+                  child: TextField(
+                    controller: widget.amountController,
+                    focusNode: _amountFocusNode,
+                    keyboardType: TextInputType.number,
+                    textAlign: TextAlign.center,
+                    onChanged: widget.onAmountChanged,
+                    inputFormatters: [
+                      FilteringTextInputFormatter.digitsOnly,
+                      LengthLimitingTextInputFormatter(9),
+                    ],
+                    style: AppTypography.displayAmount.copyWith(
+                      fontSize: 42,
+                      letterSpacing: -1.2,
+                    ),
+                    decoration: const InputDecoration(
+                      filled: false,
+                      isDense: true,
+                      contentPadding: EdgeInsets.zero,
+                      border: InputBorder.none,
+                      enabledBorder: InputBorder.none,
+                      focusedBorder: InputBorder.none,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Icon(
+                  IconsaxPlusLinear.edit_2,
+                  size: 18,
                   color: AppColors.textTertiary,
-                  fontWeight: FontWeight.w500,
+                  shadows: AppSpacing.boldIconStroke(AppColors.textTertiary),
                 ),
-              ),
-              const SizedBox(width: 6),
-              IntrinsicWidth(
-                child: TextField(
-                  controller: amountController,
-                  keyboardType: TextInputType.number,
-                  textAlign: TextAlign.center,
-                  onChanged: onAmountChanged,
-                  inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                  style: AppTypography.displayAmount.copyWith(
-                    fontSize: 42,
-                    letterSpacing: -1.2,
-                  ),
-                  decoration: const InputDecoration(
-                    filled: false,
-                    isDense: true,
-                    contentPadding: EdgeInsets.zero,
-                    border: InputBorder.none,
-                    enabledBorder: InputBorder.none,
-                    focusedBorder: InputBorder.none,
-                  ),
-                ),
-              ),
-            ],
+              ],
+            ),
           ),
           const SizedBox(height: AppSpacing.xs),
           Text(
-            dailyEstimateLabel,
+            widget.dailyEstimateLabel,
             style: AppTypography.caption.copyWith(
               fontWeight: FontWeight.w400,
               color: AppColors.primary,
@@ -101,15 +134,15 @@ class QuotaLimitCard extends StatelessWidget {
           const SizedBox(height: AppSpacing.lg),
           Row(
             children: [
-              for (var i = 0; i < presets.length; i++) ...[
+              for (var i = 0; i < widget.presets.length; i++) ...[
                 Expanded(
                   child: GestureDetector(
-                    onTap: () => onSelectPreset(presets[i]),
+                    onTap: () => widget.onSelectPreset(widget.presets[i]),
                     child: AnimatedContainer(
                       duration: const Duration(milliseconds: 180),
                       padding: const EdgeInsets.symmetric(vertical: 10),
                       decoration: BoxDecoration(
-                        color: activeAmount == presets[i]
+                        color: widget.activeAmount == widget.presets[i]
                             ? AppColors.primarySoft
                             : AppColors.background,
                         borderRadius: BorderRadius.circular(
@@ -117,12 +150,12 @@ class QuotaLimitCard extends StatelessWidget {
                         ),
                       ),
                       child: Text(
-                        formatPreset(presets[i]),
+                        widget.formatPreset(widget.presets[i]),
                         textAlign: TextAlign.center,
                         style: AppTypography.caption.copyWith(
                           fontWeight: FontWeight.w500,
                           fontFeatures: AppTypography.tabularNumbers,
-                          color: activeAmount == presets[i]
+                          color: widget.activeAmount == widget.presets[i]
                               ? AppColors.primary
                               : AppColors.textSecondary,
                         ),
@@ -130,7 +163,7 @@ class QuotaLimitCard extends StatelessWidget {
                     ),
                   ),
                 ),
-                if (i < presets.length - 1)
+                if (i < widget.presets.length - 1)
                   const SizedBox(width: AppSpacing.xs),
               ],
             ],
@@ -167,7 +200,7 @@ class QuotaLimitCard extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    periodEndLabel,
+                    widget.periodEndLabel,
                     style: AppTypography.labelMedium.copyWith(
                       color: AppColors.textPrimary,
                     ),
@@ -181,7 +214,7 @@ class QuotaLimitCard extends StatelessWidget {
             width: double.infinity,
             height: 52,
             child: ElevatedButton(
-              onPressed: onActivateTap ?? () {},
+              onPressed: widget.onActivateTap ?? () {},
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.textPrimary,
                 foregroundColor: AppColors.textOnPrimary,
