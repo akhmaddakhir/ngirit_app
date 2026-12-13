@@ -193,6 +193,7 @@ class _PasswordField extends StatelessWidget {
                 obscureText ? IconsaxPlusLinear.eye_slash : IconsaxPlusLinear.eye,
                 size: 18,
                 color: AppColors.textSecondary,
+                shadows: AppSpacing.boldIconStroke(AppColors.textSecondary),
               ),
             ),
           ),

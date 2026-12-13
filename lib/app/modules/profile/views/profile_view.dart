@@ -77,7 +77,11 @@ class ProfileView extends GetView<ProfileController> {
                   ),
                   icon: Transform.flip(
                     flipX: true,
-                    child: const Icon(IconsaxPlusLinear.logout, size: 18),
+                    child: Icon(
+                      IconsaxPlusLinear.logout,
+                      size: 18,
+                      shadows: AppSpacing.boldIconStroke(AppColors.dangerText),
+                    ),
                   ),
                   label: const Text('Keluar Akun'),
                 ),

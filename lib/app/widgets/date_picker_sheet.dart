@@ -362,12 +362,14 @@ class _MonthNavButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final iconColor = enabled
+        ? AppColors.textPrimary
+        : AppColors.textTertiary.withValues(alpha: 0.4);
     final glyph = Icon(
       icon,
       size: 16,
-      color: enabled
-          ? AppColors.textPrimary
-          : AppColors.textTertiary.withValues(alpha: 0.4),
+      color: iconColor,
+      shadows: AppSpacing.boldIconStroke(iconColor),
     );
 
     return GestureDetector(

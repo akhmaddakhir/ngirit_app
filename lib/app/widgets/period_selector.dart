@@ -112,6 +112,9 @@ class PeriodSelector extends StatelessWidget {
                 color: isCustomSelected
                     ? AppColors.textOnPrimary
                     : AppColors.textPrimary,
+                shadows: isCustomSelected
+                    ? null
+                    : AppSpacing.boldIconStroke(AppColors.textPrimary),
               ),
             ),
           ),

@@ -100,6 +100,13 @@ class BottomNavBar extends StatelessWidget {
                                         : AppColors.textOnPrimary.withValues(
                                             alpha: 0.65,
                                           ),
+                                    shadows: isSelected
+                                        ? null
+                                        : AppSpacing.boldIconStroke(
+                                            AppColors.textOnPrimary.withValues(
+                                              alpha: 0.65,
+                                            ),
+                                          ),
                                   ),
                                   AnimatedSize(
                                     duration: _duration,

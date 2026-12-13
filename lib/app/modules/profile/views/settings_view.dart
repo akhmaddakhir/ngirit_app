@@ -266,7 +266,12 @@ class _SettingsRow extends StatelessWidget {
                 borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
               ),
               child: Center(
-                child: Icon(icon, size: 18, color: AppColors.textPrimary),
+                child: Icon(
+                  icon,
+                  size: 19,
+                  color: AppColors.textPrimary,
+                  shadows: AppSpacing.boldIconStroke(AppColors.textPrimary),
+                ),
               ),
             ),
             const SizedBox(width: AppSpacing.sm),

@@ -153,10 +153,11 @@ class _NegotiateHistoryRow extends StatelessWidget {
               ],
             ),
             const SizedBox(width: AppSpacing.xs),
-            const Icon(
+            Icon(
               IconsaxPlusLinear.arrow_right_3,
               size: 14,
               color: AppColors.textTertiary,
+              shadows: AppSpacing.boldIconStroke(AppColors.textTertiary),
             ),
           ],
         ),

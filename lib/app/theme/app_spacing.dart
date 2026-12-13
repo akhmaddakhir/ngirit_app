@@ -32,4 +32,11 @@ abstract final class AppSpacing {
       offset: Offset(0, 6),
     ),
   ];
+
+  static List<Shadow> boldIconStroke(Color color, {double offset = 0.3}) => [
+        Shadow(color: color, offset: Offset(offset, 0)),
+        Shadow(color: color, offset: Offset(-offset, 0)),
+        Shadow(color: color, offset: Offset(0, offset)),
+        Shadow(color: color, offset: Offset(0, -offset)),
+      ];
 }

@@ -95,11 +95,12 @@ class TopBar extends StatelessWidget {
               color: AppColors.surface,
               border: Border.all(color: AppColors.border),
             ),
-            child: const Center(
+            child: Center(
               child: Icon(
                 IconsaxPlusLinear.notification,
                 size: 22,
                 color: AppColors.textPrimary,
+                shadows: AppSpacing.boldIconStroke(AppColors.textPrimary),
               ),
             ),
           ),

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:iconsax_plus/iconsax_plus.dart';
 
 import '../theme/theme.dart';
 
@@ -83,7 +82,12 @@ class _ProfileMenuRow extends StatelessWidget {
                 borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
               ),
               child: Center(
-                child: Icon(item.icon, size: 18, color: AppColors.textPrimary),
+                child: Icon(
+                  item.icon,
+                  size: 19,
+                  color: AppColors.textPrimary,
+                  shadows: AppSpacing.boldIconStroke(AppColors.textPrimary),
+                ),
               ),
             ),
             const SizedBox(width: AppSpacing.sm),
@@ -112,8 +116,8 @@ class _ProfileMenuRow extends StatelessWidget {
             if (item.showChevron) ...[
               const SizedBox(width: AppSpacing.xs),
               const Icon(
-                IconsaxPlusLinear.arrow_right_3,
-                size: 14,
+                Icons.chevron_right_rounded,
+                size: 20,
                 color: AppColors.textTertiary,
               ),
             ],

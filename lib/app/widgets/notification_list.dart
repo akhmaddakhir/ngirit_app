@@ -104,7 +104,7 @@ class _NotificationRow extends StatelessWidget {
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Center(
-                child: Icon(icon, size: 18, color: iconColor),
+                child: Icon(icon, size: 21, color: iconColor),
               ),
             ),
             const SizedBox(width: AppSpacing.sm),
