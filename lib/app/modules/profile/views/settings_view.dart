@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:iconsax_plus/iconsax_plus.dart';
 
@@ -7,8 +8,6 @@ import '../controllers/profile_controller.dart';
 
 class SettingsView extends GetView<ProfileController> {
   const SettingsView({super.key});
-
-  static const _thresholds = [10, 20, 30];
 
   @override
   Widget build(BuildContext context) {
@@ -63,51 +62,60 @@ class SettingsView extends GetView<ProfileController> {
               const SizedBox(height: AppSpacing.sm),
               _SettingsSectionCard(
                 children: [
-                  Obx(() {
-                    final selected = controller.warningThreshold.value;
-                    return _SettingsRow(
-                      icon: IconsaxPlusLinear.warning_2,
-                      title: 'Batas Peringatan',
-                      trailing: Row(
-                        mainAxisSize: MainAxisSize.min,
+                  _SettingsRow(
+                    icon: IconsaxPlusLinear.warning_2,
+                    title: 'Batas Peringatan',
+                    trailing: Container(
+                      width: 72,
+                      height: 36,
+                      padding: const EdgeInsets.symmetric(horizontal: 10),
+                      decoration: BoxDecoration(
+                        color: AppColors.background,
+                        borderRadius: BorderRadius.circular(
+                          AppSpacing.radiusSm,
+                        ),
+                      ),
+                      child: Row(
                         children: [
-                          for (var i = 0; i < _thresholds.length; i++) ...[
-                            GestureDetector(
-                              onTap: () => controller.warningThreshold.value =
-                                  _thresholds[i],
-                              child: AnimatedContainer(
-                                duration: const Duration(milliseconds: 160),
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 10,
-                                  vertical: 5,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: selected == _thresholds[i]
-                                      ? AppColors.textPrimary
-                                      : AppColors.background,
-                                  borderRadius: BorderRadius.circular(
-                                    AppSpacing.radiusPill,
-                                  ),
-                                ),
-                                child: Text(
-                                  '${_thresholds[i]}%',
-                                  style: AppTypography.caption.copyWith(
-                                    fontWeight: FontWeight.w600,
-                                    fontFeatures: AppTypography.tabularNumbers,
-                                    color: selected == _thresholds[i]
-                                        ? AppColors.textOnPrimary
-                                        : AppColors.textSecondary,
-                                  ),
-                                ),
+                          Expanded(
+                            child: TextField(
+                              controller: controller.warningThresholdController,
+                              keyboardType: TextInputType.number,
+                              textAlign: TextAlign.right,
+                              onChanged: controller.onWarningThresholdChanged,
+                              inputFormatters: [
+                                FilteringTextInputFormatter.digitsOnly,
+                                LengthLimitingTextInputFormatter(2),
+                              ],
+                              style: AppTypography.bodyMedium.copyWith(
+                                fontSize: 14,
+                                fontWeight: FontWeight.w600,
+                                color: AppColors.textPrimary,
+                                fontFeatures: AppTypography.tabularNumbers,
+                              ),
+                              decoration: const InputDecoration(
+                                filled: false,
+                                isDense: true,
+                                contentPadding: EdgeInsets.zero,
+                                border: InputBorder.none,
+                                enabledBorder: InputBorder.none,
+                                focusedBorder: InputBorder.none,
                               ),
                             ),
-                            if (i < _thresholds.length - 1)
-                              const SizedBox(width: 6),
-                          ],
+                          ),
+                          const SizedBox(width: 2),
+                          Text(
+                            '%',
+                            style: AppTypography.bodyMedium.copyWith(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.textSecondary,
+                            ),
+                          ),
                         ],
                       ),
-                    );
-                  }),
+                    ),
+                  ),
                   const Padding(
                     padding: EdgeInsets.only(left: 64, right: AppSpacing.md),
                     child: Divider(),
@@ -158,6 +166,21 @@ class SettingsView extends GetView<ProfileController> {
                         value: controller.notificationsEnabled.value,
                         onChanged: (value) =>
                             controller.notificationsEnabled.value = value,
+                      ),
+                    ),
+                  ),
+                  const Padding(
+                    padding: EdgeInsets.only(left: 64, right: AppSpacing.md),
+                    child: Divider(),
+                  ),
+                  Obx(
+                    () => _SettingsRow(
+                      icon: IconsaxPlusLinear.moon,
+                      title: 'Mode Gelap',
+                      trailing: _SettingsSwitch(
+                        value: controller.darkMode.value,
+                        onChanged: (value) =>
+                            controller.darkMode.value = value,
                       ),
                     ),
                   ),
