@@ -39,11 +39,15 @@ class NegotiateView extends GetView<NegotiateController> {
                     'Riwayat Nego',
                     style: AppTypography.titleMedium,
                   ),
-                  Text(
-                    'Lihat semua',
-                    style: AppTypography.labelMedium.copyWith(
-                      fontWeight: FontWeight.w500,
-                      color: AppColors.primary,
+                  GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => Get.toNamed(Routes.negotiateHistory),
+                    child: Text(
+                      'Lihat semua',
+                      style: AppTypography.labelMedium.copyWith(
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.primary,
+                      ),
                     ),
                   ),
                 ],

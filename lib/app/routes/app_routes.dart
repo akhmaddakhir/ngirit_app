@@ -9,6 +9,7 @@ abstract class Routes {
   static const quotaHistory = _Paths.quotaHistory;
   static const negotiate = _Paths.negotiate;
   static const negotiateDetail = _Paths.negotiateDetail;
+  static const negotiateHistory = _Paths.negotiateHistory;
   static const profile = _Paths.profile;
   static const notifications = _Paths.notifications;
 }
@@ -22,6 +23,7 @@ abstract class _Paths {
   static const quotaHistory = '/quota/history';
   static const negotiate = '/negotiate';
   static const negotiateDetail = '/negotiate/detail';
+  static const negotiateHistory = '/negotiate/history';
   static const profile = '/profile';
   static const notifications = '/notifications';
 }
