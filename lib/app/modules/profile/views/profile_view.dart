@@ -68,16 +68,21 @@ class ProfileView extends GetView<ProfileController> {
                 width: double.infinity,
                 height: 52,
                 child: ElevatedButton.icon(
-                  onPressed: () => ConfirmPopup.show(
-                    context,
-                    icon: IconsaxPlusLinear.logout,
-                    flipIconHorizontal: true,
-                    title: 'Keluar dari akun?',
-                    message:
-                        'Kamu perlu masuk lagi untuk memantau jatah dan riwayat transaksimu.',
-                    confirmLabel: 'Keluar',
-                    isDestructive: true,
-                  ),
+                  onPressed: () async {
+                    final confirmed = await ConfirmPopup.show(
+                      context,
+                      icon: IconsaxPlusLinear.logout,
+                      flipIconHorizontal: true,
+                      title: 'Keluar dari akun?',
+                      message:
+                          'Kamu perlu masuk lagi untuk memantau jatah dan riwayat transaksimu.',
+                      confirmLabel: 'Keluar',
+                      isDestructive: true,
+                    );
+                    if (confirmed) {
+                      Get.offAllNamed(Routes.auth);
+                    }
+                  },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.surface,
                     foregroundColor: AppColors.dangerText,
