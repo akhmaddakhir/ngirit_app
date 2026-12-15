@@ -12,6 +12,8 @@ import '../modules/negotiate/views/negotiate_history_view.dart';
 import '../modules/negotiate/views/negotiate_view.dart';
 import '../modules/notifications/bindings/notifications_binding.dart';
 import '../modules/notifications/views/notifications_view.dart';
+import '../modules/permission/bindings/permission_binding.dart';
+import '../modules/permission/views/permission_view.dart';
 import '../modules/profile/bindings/profile_binding.dart';
 import '../modules/profile/views/edit_profile_view.dart';
 import '../modules/profile/views/help_view.dart';
@@ -40,6 +42,11 @@ class AppPages {
       name: _Paths.auth,
       page: () => const AuthView(),
       binding: AuthBinding(),
+    ),
+    GetPage(
+      name: _Paths.permission,
+      page: () => const PermissionView(),
+      binding: PermissionBinding(),
     ),
     GetPage(
       name: _Paths.home,

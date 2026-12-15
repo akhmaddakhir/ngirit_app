@@ -20,11 +20,11 @@ class AuthController extends GetxController {
   }
 
   void submit() {
-    Get.offAllNamed(Routes.navigation);
+    Get.offAllNamed(Routes.permission);
   }
 
   void signInWithGoogle() {
-    Get.offAllNamed(Routes.navigation);
+    Get.offAllNamed(Routes.permission);
   }
 
   @override

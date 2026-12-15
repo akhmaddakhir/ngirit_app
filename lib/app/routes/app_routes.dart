@@ -4,6 +4,7 @@ abstract class Routes {
   Routes._();
   static const navigation = _Paths.navigation;
   static const auth = _Paths.auth;
+  static const permission = _Paths.permission;
   static const home = _Paths.home;
   static const quota = _Paths.quota;
   static const quotaDetail = _Paths.quotaDetail;
@@ -23,6 +24,7 @@ abstract class _Paths {
   _Paths._();
   static const navigation = '/';
   static const auth = '/auth';
+  static const permission = '/permission';
   static const home = '/home';
   static const quota = '/quota';
   static const quotaDetail = '/quota/detail';
